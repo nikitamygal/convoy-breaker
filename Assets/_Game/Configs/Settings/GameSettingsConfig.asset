@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: GameSettingsConfig
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.GameSettingsConfig
   DefaultMusicVolume: 0.5
-  DefaultSoundVolume: 1
+  DefaultSoundVolume: 0.5
   SoundVolumeMultiplier: 1
