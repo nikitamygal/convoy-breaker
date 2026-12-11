@@ -1,34 +1,135 @@
-# Shrink to Shoot — Codex AI-agent setup
+# Convoy Breaker — setup and technical baseline
 
-This folder is an **overlay** for an existing Unity project. It contains no Unity assets, scripts, or package migrations.
+Repository inspection: **2026-12-11**. Findings describe files and local tool output, not a successful Editor import or build. See [CORE_GAMEPLAY.md](docs/ai/CORE_GAMEPLAY.md) for requirements and [AGENTS.md](AGENTS.md) for development rules.
 
-## Install
-1. Back up or commit your current Unity project. Do not replace an existing `AGENTS.md` or `.codex` without reviewing the diff.
-2. Copy the contents of this overlay into the **Unity project root** (the folder with `Assets/`, `Packages/`, `ProjectSettings/`). Keep hidden folders `.codex` and `.agents`.
-3. Open that project root in VS Code with the Codex extension. Mark the project as trusted when appropriate; untrusted project-scoped `.codex/config.toml` is ignored.
-4. Start a **new Codex chat/session**, so it picks up project configuration. Leave your current model selection in the extension; this overlay does not pin a model.
-5. Paste the first prompt from `docs/ai/EXAMPLE_PROMPTS.md` to run a read-only audit.
-6. Check subagent activity in Codex IDE, or use Codex CLI `/subagents`. The archive does not create long-running background processes.
+## Environment
 
-## Files
-- `AGENTS.md` — small always-on project rules.
-- `.codex/config.toml` — project-scoped Codex agent concurrency (max 4).
-- `.codex/agents/*.toml` — 6 named agents: explorer, gameplay, architecture, visuals, unity_editor, qa.
-- `.agents/skills/*/SKILL.md` — on-demand workflows: gameplay feature, scene changes, URP audit, Android checks.
-- `docs/ai/PROJECT_CONTEXT.md` — test assignment and approved decisions.
-- `docs/ai/WORKFLOW.md` — how to delegate work without competing writes.
-- `docs/ai/EXAMPLE_PROMPTS.md` — concrete prompts for VS Code.
-- `docs/ai/UNITY_MCP.md` — optional access to the running Unity Editor.
+- Required Editor: **6000.6.3f1**, revision **45d8eee7de74**, from `ProjectSettings/ProjectVersion.txt`. Present at `/Applications/Unity/Hub/Editor/6000.6.3f1`; `6000.3.14f1` is also present but is not the project version.
+- Use Hub or Unity CLI to open this exact version. A valid Unity license is required; activation was not tested.
+- Required tools: Git, Git access for UPM dependencies, and a C# IDE. Unity CLI **1.0.1** is installed at `/Users/nikita.myhal/.unity/bin/unity`. Keep that directory on PATH and verify `command -v unity` and `unity --version`.
+- CLI installation is complete on this machine. On another machine, obtain Unity CLI through Unity's supported distribution, add it to PATH, and verify `unity --version` and `unity --help`. No installer was executed or validated during this audit.
+- CLI reports an available **1.3.0** update and newer agent skills. Neither was updated. Recheck help after future updates.
 
-## Important boundaries
-- Agents are **Codex subagents**, not a runtime agent framework inside Unity. VContainer remains the game's application DI container.
-- Unity MCP is **not preconfigured** because server installation, access and endpoint depend on your Editor. See the MCP guide.
-- Neither Unity Editor nor Android builds can be verified by this overlay alone. Run tests inside your actual project.
-- Nothing in this package changes your global `~/.codex/config.toml`, existing Unity scenes, packages or Unity meta GUIDs.
+## Dependencies
 
-## Useful documentation
-- https://learn.chatgpt.com/docs/agent-configuration/subagents
-- https://learn.chatgpt.com/docs/agent-configuration/agents-md
-- https://learn.chatgpt.com/docs/build-skills
-- https://learn.chatgpt.com/docs/config-file/config-advanced
-- https://unity.com/blog/unity-ai-mcp-how-to-get-started
+“Present” means manifest/lockfile plus resolved package metadata, or vendor files on disk. It does not establish runtime compatibility or distribution licensing.
+
+| Dependency | Verified current state | Purpose/status |
+| --- | --- | --- |
+| URP | `com.unity.render-pipelines.universal` 17.6.0 | Present; 2D setup pending |
+| New Input System | `com.unity.inputsystem` 1.20.0 | Present; `activeInputHandler: 1` |
+| VContainer | `jp.hadashikick.vcontainer` 1.19.0 | Present; Git dependency tagged `#1.19.0` |
+| UniTask | `com.cysharp.unitask` 2.5.11 in local cache | Present; Git URL without version tag |
+| DOTween | `Assets/Plugins/Demigiant/DOTween/DOTween.dll` and modules | Present; exact release not established |
+| Dreamteck Splines | `Assets/Plugins/Dreamteck/Splines` and Utilities | Present source/assemblies; exact release not established |
+| Feel/Tools | `Assets/AssetsStuff/FX/Feel/MMFeedbacks`, `MMTools`, `NiceVibrations` | Present; exact release not established |
+| 2D Sprite | `com.unity.2d.sprite` 1.0.0 | Present; does not select a 2D renderer |
+| Unity UI | `com.unity.ugui` 2.6.0 | Present, reusable UI infrastructure |
+| Test Framework | `com.unity.test-framework` 1.8.0, lockfile depth 1 | Resolved transitive dependency; no authored project test suite found |
+| Pipeline | `com.unity.pipeline` absent from manifest/lockfile | Missing for live CLI Editor operations |
+
+Other present dependencies are optional for the new prototype: Cinemachine 6.6.0, UIParticle 4.14.2 (`com.coffee.ui-particle`), Recorder 5.1.7, IDE integrations, and Version Control integration. Vendor folders also contain Odin Inspector, SerializedCollections, and Borodar. Current `GameplayConfig` references SerializedCollections: inspect consumers before removing extras.
+
+Preserve `Packages/manifest.json` and `Packages/packages-lock.json`. Resolved Git hashes are UniTask `a77a1b4a89824fb6df293099de3060daf2a432c1`, VContainer `5401e5a7ebc4980a2b82141ffc26391a6547edd7`, and UIParticle `433071025490c0bcfc5f72508b3e1453f321789c`. Human-readable versions above were checked in local PackageCache metadata. No target gameplay library was found missing; Pipeline is a tooling prerequisite rather than a runtime dependency. No packages were installed, removed, or upgraded.
+
+## Open the project and discover CLI capabilities
+
+From the repository root:
+
+```sh
+unity --version
+unity --help
+unity open --help
+unity open .
+unity status --project-path . --format json
+unity commands --grep recompile
+unity recompile --help
+unity command --help
+```
+
+Syntax was checked against CLI 1.0.1 help; `open .` was not executed. Alternatively, add the repository in Hub and open with 6000.6.3f1. Allow package resolution/import and inspect errors before proceeding.
+
+Enabled build scenes, in order, are `Assets/_Scenes/EntryPoint.unity`, `Assets/_Scenes/Loading.unity`, and `Assets/_Scenes/GamePlay.unity`. Inspect bootstrap flow before testing a scene in isolation. There is also a scene under `Assets/_Game/Configs/LevelItems`; its presence does not make it a configured Convoy Breaker level.
+
+The audit ran `unity status --project-path . --format json`: it returned `STATUS_NO_INSTANCES` and warned that running Editor detection could not be completed. This is not proof that no Editor is running. No connected Editor was inspected. Pipeline is absent from repository package configuration, so live command availability and Console access remain unverified.
+
+For separately authorized tooling setup, `unity pipeline --help` exposes `install --project-path <path>`. Installation changes project dependencies and was not performed. Once integration is ready, use `unity command --project-path .` to discover actual Editor commands and request their help. Do not assume scene editing, Console, or script-evaluation commands from a different CLI/package version.
+
+Reference material consulted: the Unity `using-unity` skill, its `unity-cli` guide, and `references/integration-advanced.md`. Installed command help takes precedence over examples for other versions.
+
+## Compile and validate
+
+For future code changes, open the correct Editor, resolve imports, and verify compilation. With a reachable Editor/Pipeline integration, the installed CLI advertises:
+
+```sh
+unity recompile --project-path . --format json
+unity test --help
+unity test . --mode EditMode --output /tmp/convoy-breaker-editmode.xml
+unity test . --mode PlayMode --output /tmp/convoy-breaker-playmode.xml
+```
+
+These are help-verified workflows, not executed results. No authored project test assemblies/suite were found in this checkout. Add meaningful tests when implementing rules; a Test Framework dependency is not coverage. Read Console errors/warnings through commands discovered from the connected Editor, or directly in Unity if integration is unavailable. Do not clear the user's Console.
+
+Validate touch/mouse aiming, cancellation, damage and weak-point neighbors, independent movement, outcomes, and restart in Play Mode, then on Android/browser. No compilation, live Console, Play Mode, browser, device, or build validation was performed for this documentation-only task.
+
+The inherited `tools/validation/compile_gameplay.py` hardcodes Editor **6000.6.0f1** and depends on local Bee artifacts. It is not a validated compiler workflow for this checkout; review/update it separately before use. Old documentation test counts and absent standalone test files are not current evidence.
+
+## Android requirements
+
+The 6000.6.3f1 installation has `PlaybackEngines/AndroidPlayer` with SDK, NDK, and OpenJDK directories. Presence was checked; versions, External Tools selection, licensing, and execution were not validated. Use the toolchain supplied for this Editor and verify it in Unity.
+
+Current project settings:
+
+- Product `Convoy Breaker`, company `SilverHorse`, application ID `com.silverhorse.convoybreaker`.
+- Minimum SDK 26, target SDK Automatic (`0`), ARM64 (`AndroidTargetArchitectures: 2`), IL2CPP (`scriptingBackend Android: 1`).
+- Portrait (`defaultScreenOrientation: 0`); autorotation permission flags remain enabled. Verify actual orientation behavior and framing.
+- No custom keystore assigned. Configure release signing separately when required.
+
+Review scenes and settings in Build Profiles before making a development build. CLI help verifies this future invocation:
+
+```sh
+unity build --help
+unity build . --target Android --output /tmp/ConvoyBreaker.apk
+```
+
+No build was run. The CLI also advertises profile-based builds, build-profile creation, and custom static build methods; inspect help before selecting a workflow. The default CLI build guard may require a clean/committed working tree. Device input, performance, frame-rate behavior, and restart must be tested; support-module presence does not establish build readiness.
+
+## WebGL requirements
+
+`PlaybackEngines/WebGLSupport` is present for 6000.6.3f1, but its toolchain was not executed. Review WebGL Build Profiles, plugin compatibility, scripting defines, memory, compression, and hosting. The default web canvas is **960×600**, not 9:16; standalone defaults are 1024×768. Responsive portrait browser framing is pending.
+
+```sh
+unity build . --target WebGL --output /tmp/ConvoyBreaker-WebGL
+```
+
+Target/output flags were verified through help; the build was not executed. Serve output through an HTTP(S) host configured for the chosen compression. Verify loading, touch, mouse, aspect ratio, and audio interaction in actual desktop/mobile browsers. The inherited input service compiles mouse support only for Editor/Standalone, so desktop WebGL mouse controls need implementation. Review existing filesystem-based saves and vendor/native plugins for browser compatibility.
+
+## Current rendering and pending URP 2D migration
+
+Current configuration is Universal **3D**:
+
+- Graphics Settings has no default pipeline asset (`m_CustomRenderPipeline: {fileID: 0}`); its URP global-settings map is populated.
+- Quality overrides assign `Assets/Settings/Mobile_RPAsset.asset` and `PC_RPAsset.asset`. Android/WebGL default to Mobile; Standalone to PC. Serialized current quality index is 1 (PC).
+- Both pipeline assets include a Universal 3D renderer and `Assets/_Art/Rendering/Stylized_Renderer.asset`. Renderer script GUIDs resolve to `UniversalRendererData`, not Renderer2DData.
+- `Assets/_Scenes/GamePlay.unity` has a perspective Main Camera (`orthographic: 0`) with renderer index 1. Legacy camera code follows X/Z at fixed world height.
+- Physics2D still has gravity `(0, -9.81)` and the fixed timestep is 0.02 seconds. Review gravity/body configuration for top-down movement during implementation; no physics settings were changed. Existing layers include Ground and Obstacles, which need a deliberate 2D collision policy.
+
+Target: URP **2D**, orthographic camera, XY gameplay with Z rotation, Physics2D, and one static portrait screen. Migration is **not complete** and was not attempted.
+
+Recommended separate migration task:
+
+1. Inspect materials, renderer features, and camera dependencies.
+2. Create/select Renderer2DData using Unity APIs; assign the intended pipeline/renderer consistently for Graphics/Quality targets. Review the current missing default-pipeline assignment explicitly.
+3. Configure orthographic portrait framing and XY/Physics2D content; adapt materials, sorting, lighting, and feedback while preserving references.
+4. Check Console, visual readability, and Android/WebGL output before gameplay acceptance.
+
+## Infrastructure audit and cleanup backlog
+
+- Game code has no custom `.asmdef` under `Assets/_Game`, using Unity's default assembly arrangement. Vendor assemblies include Dreamteck, MoreMountains.Tools, NiceVibrations, and SerializedCollections. Existing namespaces include `Game.Scopes`, `Game.GameFSM`, `Game.Core.*`, `Game.Services`, `Game.Configs`, `Game.Sound`, and `Game.UI`. Root/Bootstrap scopes are currently global. No assemblies/namespaces changed.
+- `RootLifetimeScope` registers the application state machine, scene map, MM scene service, event bus, save service, and entry/loading/gameplay states. `BootstrapLifetimeScope` registers `GameBootstrapper`. `GameLifetimeScope` waits for save loading and registers gameplay, input, UI, level/loadout, and sound services plus scene components.
+- Reuse candidates: DI scopes/helpers, application state and scene loading, event bus, UI/popup/safe-area components, sound/settings, and ScriptableObject configuration patterns. Review ownership and browser compatibility before reuse.
+- Legacy assumptions to adapt: charge/release input without aim position; `None/Start/Play/Win/Lose` gameplay enum; loadouts/biomes/world/level progression; XZ Cinemachine controllers; inherited UI/config/prefab/scene content. Empty `_Specifically` and turret folders do not establish implemented player/convoy systems. Do not restore removed sphere/mass mechanics from outdated descriptions.
+- The four requested documentation files were legacy and have been replaced. `.codex/config.toml` disables agents and remains unchanged; no `.agents` directory was found. Old overlay documentation described files/workflows absent here.
+- Initial Git status was clean. This task changes only the four requested Markdown files; it does not remove legacy content, install tooling, configure 2D, or implement gameplay.
+
+Remaining work: configure live CLI integration if desired, verify import/compilation, perform the separate 2D migration, implement the loop, then validate builds and session balance. Exact vendor releases/licenses, toolchain functionality, runtime references, Console state, and platform compatibility remain unverified.

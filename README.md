@@ -1,37 +1,35 @@
-# Shrink to Shoot
+# Convoy Breaker
 
-**Shrink to Shoot** is a 3D mobile arcade prototype made with **Unity 6.6** as a technical assignment for a Middle Unity Developer position.
+A portrait, top-down 2D sci-fi defense shooter for **Android and WebGL**. Defend an energy reactor with a stationary turret while a robotic convoy follows a winding route toward it.
 
-Control a ball that uses its own mass to fire projectiles. Clear obstacles, conserve your size, and reach the exit.
+## Gameplay and controls (planned)
 
-## Gameplay
+- Hold one finger to aim and fire continuously; drag to adjust aim and release to stop. Mouse press/drag/release provides equivalent Editor and desktop WebGL controls.
+- Destroy individual convoy modules while survivors keep moving. Target a highlighted energy core to damage neighboring modules.
+- Destroy the entire convoy to win. Any surviving module reaching the reactor causes defeat. Restart immediately after either outcome.
 
-- **Hold** to transfer mass into a projectile: the shot grows while the player shrinks.
-- **Release** to fire toward the goal. On impact, nearby obstacles become infected and explode.
-- Larger shots affect a wider area; smaller shots conserve mass.
-- The ball automatically bounces forward when the path is clear. The exit doors open when it gets within 5 meters.
+Prototype scope: one level, 6–8 convoy modules, and 30–60 second sessions.
 
-**Win:** Reach the exit.  
-**Lose:** Shrink below the critical size or run out of enough mass to clear the remaining obstacles.
+## Technology and status
 
-The level is balanced to allow roughly **20% mass reserve** with efficient shots.
+Unity **6000.6.3f1**, C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, and Dreamteck Splines are present. Unity CLI supports the intended development workflow; live Editor integration still needs setup.
 
-## Tech Stack
+**Status: documentation initialized; gameplay implementation pending.** The repository contains inherited infrastructure, scenes, and 3D rendering configuration. URP 2D migration, orthographic XY gameplay, target controls, and Convoy Breaker gameplay are not verified as implemented. This initialization claims no completed gameplay tests or Android/WebGL builds.
 
-| Technology | Purpose |
+## Repository
+
+| Path | Contents |
 | --- | --- |
-| **Unity 6.6 / C#** | Game engine and gameplay |
-| **VContainer** | Dependency injection |
-| **UniTask** | Asynchronous gameplay flows |
-| **DOTween** | Gameplay and UI animations |
-| **More Mountains Feel** | Visual, audio, and camera feedback |
-| **UIParticle (`com.coffee.ui-particle`)** | UI particle effects |
+| `Assets/_Game/Core` | Existing services, DI scopes, UI, and configuration patterns |
+| `Assets/_Game/Configs`, `Assets/_Game/Maps`, `Assets/_Game/Turret` | Configuration/content folders; names do not imply completed gameplay |
+| `Assets/_Scenes` | Existing EntryPoint, Loading, and GamePlay scenes |
+| `Assets/Settings`, `Assets/_Art` | Rendering configuration and art |
+| `Assets/Plugins`, `Assets/AssetsStuff` | Third-party dependencies/content |
+| `Packages`, `ProjectSettings` | Package resolution and Unity configuration |
+| `docs/ai` | Gameplay specification |
 
-## Getting Started
+Start with [SETUP.md](SETUP.md). See [CORE_GAMEPLAY.md](docs/ai/CORE_GAMEPLAY.md) for mechanics and [AGENTS.md](AGENTS.md) for development conventions.
 
-1. Clone the repository and open it in Unity Hub.
-2. Use the Unity version specified in `ProjectSettings/ProjectVersion.txt`.
-3. Let Unity import dependencies, then open the gameplay scene and press **Play**.
-4. To build for mobile, switch the target platform to **Android** in Build Profiles.
+## AI-assisted development disclosure
 
-> Some third-party assets may require separate licenses and are not necessarily included in the repository.
+AI assistance was used to inspect the repository and initialize these project documents. Before assessment submission, update this section with tools used, implementation tasks assisted, human review performed, and validation actually completed. No generated gameplay implementation or completed build is asserted here.

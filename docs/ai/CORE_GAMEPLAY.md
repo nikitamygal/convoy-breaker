@@ -1,87 +1,127 @@
-# Core gameplay — current implementation
+# Convoy Breaker — core gameplay specification
 
-## Input and shooting
+## Status and scope
 
-There is one input producer, registered in GameLifetimeScope as a singleton with IInputService, IInitializable, ITickable and IDisposable. VContainer initializes it and calls Tick during Update. No player component needs to poll input, no separate permission state exists, and GameplayService has no input dependency.
+This document defines **planned requirements**, not verified implementation. The repository contains reusable infrastructure and inherited 3D scenes. See [SETUP.md](../../SETUP.md) for the actual baseline and [AGENTS.md](../../AGENTS.md) for development rules.
 
-The path is:
+Convoy Breaker is a mobile 2D sci-fi defense shooter: a stationary player turret protects an energy reactor from robotic convoy modules. Deliver one playable level, targeting 30–60 second sessions, Android and mobile-compatible WebGL, portrait 9:16, top-down orthographic framing, and XY gameplay with Z-axis rotation.
 
-`VContainer Update → InputService.Tick → charge/release/cancel event → PlayerShootingController → PlayerMassController / Projectile`
+## Core loop
 
-InputService reads New Input System primary-touch press on Android and left mouse in the Editor. Focus loss, cancelled touch or device removal cancels the current hold. A cancelled hold must be released before the next press. The current focus value is read each tick so an old focus event cannot leave the service stuck. The project-wide InputSystem_Actions asset is not used by this polling path.
+1. A convoy of 6–8 robotic modules follows a winding predefined route toward the reactor.
+2. The player holds one finger to aim and shoot, dragging to update aim.
+3. Projectiles damage individual modules. Destroyed modules disappear; survivors continue and leave gaps.
+4. Destroying a highlighted weak point damages adjacent modules.
+5. Destroy every module to win. Any surviving module reaching the reactor causes defeat.
+6. Offer immediate restart after either outcome.
 
-PlayerShootingController alone decides whether a shot is valid: active player, Gameplay state Play, valid dependencies, enough mass and no existing shot. It refunds undersized/cancelled previews and commits a valid shot on release. Its state-change and disable handlers cancel active work. Win/Lose continue to stop gameplay; raw input does not need to be switched off.
+## Turret and input
 
-## Responsibilities
+- The base remains stationary. Only the head and barrel rotate toward the touch position projected into the gameplay plane.
+- Holding a touch starts continuous shooting; moving updates aim; release stops shooting. Cancel interrupted input on focus loss, touch cancellation, or device loss.
+- Mouse press/drag/release provides equivalent controls in the Editor and desktop WebGL. Keep device reads in the input layer.
+- Use one finger with no virtual joystick or separate fire button. Define primary-touch ownership so extra fingers do not duplicate firing.
+- Ammunition is infinite and there is no reload for the prototype. Input must respect game state and cannot fire after a terminal result.
 
-| Type | Responsibility |
-|---|---|
-| GameLifetimeScope | Registers services and the scene LevelPath |
-| GameplayService | Start/Play/Win/Lose and delayed GameplayEnded event |
-| InputService | Mouse/touch edges and cancellation, through ITickable |
-| PlayerShootingController | Charge/launch coordination and one active projectile |
-| PlayerMassController | Conserved sphere-volume resource and visual size |
-| PlayerMovementController | Sequential DOTween hops, path clearance, stop/resume and goal arrival |
-| Projectile | Arcing flight, swept first-hit detection, radial damage and cleanup |
-| Obstacle | Health, immediate collider disabling, Feel destruction and cleanup |
-| CameraTarget | Empty marker whose transform is the Cinemachine Follow target |
+## Convoy and route
 
-Player movement receives LevelPath through DI. Projectile receives config explicitly from the shooter. Scene and spawned-player injection use the existing SceneInjector and InjectAndInitialize helpers. PlayerSpawnPoint implements IStartable, avoiding an async-save-load race with Unity Start.
+Each module is an independent entity with its own health, collision representation, movement state, and visual feedback. Modules follow a shared predefined Dreamteck spline in the XY plane. Initial spacing must make the convoy recognizable.
 
-## Scene integration already applied
+Maintain consistent world-space movement speed along the route. Destruction must not interrupt survivors or close gaps; do not reindex living modules to remove spacing. Physical joints are unnecessary. Preserve stable original convoy order for weak-point neighbor selection.
 
-The obsolete player input adapter and its serialized component have been removed. Three small asset changes make the current authored loop reachable without an extra setup command:
+Any living module reaching the reactor triggers defeat. The reactor has no health system. Select route length, spacing, and speed together to support the intended session duration.
 
-- PlayerSphere prefab: removed only the obsolete input component.
-- 01 Obstacle prefab: added a root CapsuleCollider on existing layer 6, radius .35, height 4.5, center Y=2.25. GameplayConfig already includes layer 6 in its obstacle mask. All three placed obstacles inherit that collider.
-- GamePlay scene: extended only the final waypoint from local Z=-4 to Z=10.07, placing it at world `(-5.17, .746, -2.5)`. Earlier waypoints and final height are preserved. All three gameplay trees now lie before the goal.
+## Weak point
 
-Previously, the final waypoint was at world Z=-16.57 and trees were at Z=-10.91/-9.91/-8.66; the player could finish the short path in ~2.91 seconds and stop before reaching any tree. Those trees also had no colliders. Both saved-asset issues are corrected.
+One module contains a conspicuous vulnerable energy core, readable as a priority target without extensive instructions.
 
-Obstacle assets with no authored destruction feedback get one child MMF_Player at runtime, using a .35-second linear shrink. Assigned Feel players are preserved. Collider disabling happens immediately; removal waits for Feel completion with cancellation and a safety timeout.
+Proposed interpretation, to remain configurable:
 
-Projectile visuals may reference Sphere or its Model parent. Charging scales against the actual SphereCollider world radius and centers that sphere on the flight root, including authored child offsets. A miss terminates at destination/lifetime. Explosion radius is base radius plus charged radius times multiplier; obstacle components are deduplicated across colliders.
+- A dedicated weak-point hitbox has configurable health.
+- Destroying the weak point destroys its host module.
+- Apply configurable explosion damage to the immediately preceding and following modules in the **original convoy order**, only if each is still alive.
+- Do not substitute another living module when an original neighbor is dead. At an end of the convoy, only the existing neighbor can be affected.
+- Trigger the explosion once and provide distinctive visual/audio feedback. Overlapping host/core hitboxes must not cause unintended duplicate damage from one projectile.
 
-The camera's existing controller installs CinemachineFixedHeight once, preserving authored world Y while native Follow tracks X/Z. Uniform damping prevents jump height feeding horizontal damping through a tilted offset frame. CameraTarget remains passive. This assumes the current flat level; intentional camera noise/Feel impulses remain available after the Body stage.
+The relationship between ordinary host damage and core damage beyond these rules remains an implementation decision; document it when selected. This interpretation is proposed, not an inflexible assessment assumption.
 
-## Run and verify in Unity
+## Combat and configuration
 
-After scripts/assets import, restart Play mode in `Assets/_Scenes/GamePlay.unity` so the scope rebuilds its tick registration and instantiates the updated prefabs. In focused Game view, hold left mouse for about .5–1 second and release. Expect player shrink, a growing shot, launch toward the final waypoint, a tree hit/destruction and automatic hop resumption. Primary touch is the Android equivalent. Check Win occurs at the extended final waypoint, after clearing the route.
+- Projectiles originate at the turret muzzle and travel through the gameplay plane in the aimed direction.
+- Each projectile normally damages one target, then stops affecting gameplay. Handle multiple callbacks/colliders without duplicate damage.
+- Use Physics2D hit detection reliable across supported frame rates, including fast projectiles (for example, appropriate continuous collision detection or swept queries). Verify the chosen approach.
+- Configure module/core health, projectile damage, fire rate, projectile speed, convoy speed, and explosion damage through gameplay configuration. Keep route spacing and presentation parameters tunable where useful.
+- Clearly communicate aiming, firing, impact, damage, and destruction. Resolve health/destruction in gameplay logic immediately; visual cleanup may finish afterward.
 
-No extra setup command is required for the three integration fixes above. The existing setup/repair/validation commands remain under Tools > Shrink to Shoot > Gameplay for future edits. Scene operations support Undo; prefab/config asset changes use version control for rollback. Diagnose Shooting and Trace Shooting Input are optional Editor-only observations; they do not inject services, change gameplay state or simulate shots.
+## Level and camera
 
-## Validation actually performed
+One static portrait gameplay screen shows the complete route without camera scrolling. A winding road connects the convoy spawn area to a visually distinct energy reactor. Position the stationary turret for useful path coverage. Keep targets and UI readable throughout traversal, near screen edges, and across target aspect ratios/safe areas.
 
-- Full runtime and Editor C# source compiled externally against the installed Unity/package assemblies, using the project's Bee response files. Both pass. Existing obsolete scene-search warnings remain in GUIService and SceneInjector.
-- 23 input transition checks pass using the production input service with simulated device/focus APIs: press/hold/release, duplicate prevention, touch/focus/device cancellation, stale focus recovery, combined sources and disposal.
-- 17 checks pass against the **actual installed VContainer assembly**: one shared service instance across initializer/ticker/disposable collections; registered Tick emits press/release; container disposal cancels active input and removes subscriptions. This explicitly invokes Tick outside Unity and does not exercise Unity's native PlayerLoop.
-- 41 pure sphere-volume/mass checks pass: conservation, commit/refund, critical clamp, invalid values and 30/60/120-update equivalence.
-- Offline asset checks confirm unique local YAML document IDs, collider ownership/layer-mask alignment, removed adapter references, preserved waypoint references and corrected world goal position.
+## States and restart
 
-Unity Editor Play mode, native input delivery, screenshots and Android execution have not been run by these tools. The checks above do not establish visual/runtime behavior on device.
+| State | Required behavior |
+| --- | --- |
+| Ready | Initialize the level and show minimal guidance. Exact initial start trigger remains an implementation decision. |
+| Playing | Enable aiming, firing, movement, damage, and outcome checks. |
+| Victory | All modules destroyed; show result and restart. |
+| Defeat | A surviving module reaches the reactor; show result and restart. |
 
-Reproduce from the repository root:
+Terminal states stop gameplay interactions, firing, further damage, and convoy movement. Commit exactly one outcome; later callbacks must not replace it. Specify deterministic ordering for a final hit and reactor arrival in the same simulation step during implementation, and test it.
 
-```sh
-python3 tools/validation/compile_gameplay.py
-csc -nologo -define:UNITY_EDITOR -out:/tmp/shrink-input-checks.exe Assets/_Game/Core/Scripts/Input/Services/IInputService.cs Assets/_Game/Core/Scripts/Input/Services/InputService.cs Tests/CoreGameplay/InputServiceChecks.cs
-mono /tmp/shrink-input-checks.exe
-csc -nologo -define:UNITY_EDITOR,REAL_VCONTAINER -main:InputRegistrationChecks -r:Library/ScriptAssemblies/VContainer.dll -r:/Library/Frameworks/Mono.framework/Versions/Current/lib/mono/4.5/Facades/netstandard.dll -out:/tmp/shrink-input-registration-checks.exe Assets/_Game/Core/Scripts/Input/Services/IInputService.cs Assets/_Game/Core/Scripts/Input/Services/InputService.cs Tests/CoreGameplay/InputServiceChecks.cs Tests/CoreGameplay/InputRegistrationChecks.cs
-MONO_PATH='Library/ScriptAssemblies:/Applications/Unity/Hub/Editor/6000.6.0f1/Unity.app/Contents/Resources/Scripting/Managed/UnityEngine' mono /tmp/shrink-input-registration-checks.exe
-csc -nologo -out:/tmp/shrink-sphere-mass-checks.exe Assets/_Game/Core/Scripts/_Specifically/Player/SphereMass.cs Tests/CoreGameplay/SphereMassChecks.cs
-mono /tmp/shrink-sphere-mass-checks.exe
-```
+Restart resets module health/original order/alive state/positions, weak-point state, projectiles/pools, route progress, input ownership and fire cadence, counters/timer, result UI, and active feedback/async work. Repeated restarts must not accumulate subscriptions or stale callbacks.
 
-These standalone tests live outside Assets; no Test Framework package was installed. The compiler helper needs local Bee artifacts and the inspected Editor installation.
+## UI and UX
 
-## Files affected by the input refactor
+- Remaining-module counter and individual enemy health indicators.
+- Clearly highlighted weak point and minimal first-time control guidance.
+- Victory/defeat screens with an immediate restart button.
+- Optional time indicator if beneficial; it is informational and introduces no timer-based defeat condition.
 
-- Input service and interface; deleted obsolete input adapter script/metadata.
-- GameplayService, PlayerShootingController, Obstacle, GameLifetimeScope.
-- PlayerSphere/01 Obstacle prefabs and GamePlay scene (three scoped integration changes above).
-- CoreGameplaySetup and ShootingDiagnostics Editor utilities.
-- InputServiceChecks, InputRegistrationChecks and this document.
+Avoid unnecessary menus and UI complexity. Reactor arrival is the primary defeat condition.
 
-No package/manifest upgrades or existing GUID rewrites were performed. Target inspected: Unity6000.6.0f1, URP17.6.0, Cinemachine6.6.0, InputSystem1.20.0, VContainer1.19.0.
+## Game feel and art
 
-Assignment-wide door opening, visible path taper and a quantified 20% resource reserve remain separate authored-scene/balancing work; current defaults do not prove that budget. Android build-scene list and portrait orientation still need review before device delivery.
+Prioritize responsive aiming, visible projectiles/trails, muzzle flash, turret recoil, impact effects, enemy hit flash, destruction effects, a distinctive core explosion, subtle camera shake, and clear audio feedback. Use Feel and DOTween where appropriate. Feedback must not obscure targets, reduce readability, or determine simulation outcomes.
+
+Use clean, mobile-oriented, stylized sci-fi visuals with strong silhouettes and minimal clutter:
+
+| Element | Direction |
+| --- | --- |
+| Enemy modules | Red |
+| Player turret | Blue/cyan |
+| Reactor | Green |
+| Vulnerable core | Yellow/orange |
+| Road/environment | Readable markings and subordinate environmental detail |
+
+## Initial balance — requires playtesting
+
+| Parameter | Starting value |
+| --- | --- |
+| Convoy size | 7 modules; supported scope 6–8 |
+| Target session | 30–60 seconds |
+| Ordinary module health | 12 |
+| Weak-point health | 4 |
+| Projectile damage | 1 |
+| Fire rate | 2.5 shots/second |
+| Explosion damage per eligible neighbor | 6 |
+| Leading module arrival without interference | Approximately 55 seconds |
+| Projectile speed, convoy speed, spacing | Configure from route scale/readability; numeric values pending |
+
+These are configurable hypotheses, not a verified difficulty budget. Tune after testing hit rates, weak-point usefulness, and completion duration.
+
+## Out of scope
+
+Meta progression, currency/economy, weapon upgrades, extra levels/turret types, multiplayer, monetization, advertising/analytics SDKs, complex enemy AI, reactor health, and unrelated inherited gameplay features.
+
+## Acceptance criteria (not yet validated)
+
+- One playable level with 6–8 modules following the route in XY.
+- One-finger aiming/continuous shooting and equivalent Editor/desktop WebGL mouse controls.
+- Independent damage/destruction; survivors keep moving and destroyed modules leave gaps.
+- One identifiable weak point with configurable damage to eligible original-order neighbors.
+- Correct, mutually exclusive victory/defeat and immediate, complete restart.
+- Clear aiming, firing, hit, destruction, and weak-point feedback with readable UI.
+- A playable Android build or mobile-compatible web build, validated on its target.
+- Observed gameplay sessions within the 30–60 second target after balancing.
+
+Record evidence as implementation proceeds. Compilation alone does not establish gameplay, visuals, balance, or platform acceptance.

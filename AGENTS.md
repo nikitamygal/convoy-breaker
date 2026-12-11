@@ -1,26 +1,57 @@
-# Shrink to Shoot — Codex instructions
+# Convoy Breaker — agent instructions
 
-## Project
-- Unity 6.6, URP, Android. Hypercasual prototype: a sphere spends its size to charge shots, clears obstacles and jumps toward the goal.
-- Existing stack: C#, VContainer, UniTask, DOTween, More Mountains Feel, Cinemachine, New Input System, UIParticle (`com.coffee.ui-particle`). Use only packages actually installed.
+## Project and documentation
 
-## Code and architecture
-- Before editing, inspect the **relevant existing** code and imitate its style, namespaces, layout and APIs. Do not impose a new architecture.
-- Match established C# conventions: `PascalCase` types/methods/properties, `_camelCase` private fields, explicit `[SerializeField]` for Inspector fields, and existing brace/spacing style.
-- Keep changes focused. Extend existing components/services instead of creating duplicate managers, wrappers or speculative abstractions.
-- Use VContainer for scene-level/service dependencies. A reusable player prefab must not serialize references to scene-only objects such as `LevelPath`; resolve them from the level scope/composition root.
-- Prefab-local component and asset references may use `[SerializeField]` and/or `GetComponent` as appropriate. `FindAnyObjectByType`, `GameObject.Find` and similar scene searches are not substitutes for proper DI.
-- Keep input devices in the input layer, mass logic separate from movement/shooting, and gameplay values in the existing `GameplayConfig`.
+Convoy Breaker is a portrait (9:16), top-down 2D sci-fi defense shooter for Android and WebGL. A stationary turret destroys a robotic convoy before it reaches an energy reactor. Scope: one level and 30–60 second sessions.
 
-## Unity scenes, prefabs and assets
-- Inspect **and directly edit** `.unity`, `.prefab`, `.asset`, materials and their serialized references when the available tools permit it. Do not require Unity MCP.
-- Wire required Inspector references and integrate changes into the actual scene/prefabs; code-only changes are not a completed gameplay feature.
-- Preserve Unity GUIDs, `.meta` files, prefab connections and overrides. Avoid unrelated changes.
-- Do not generate an Editor utility for routine asset edits. Use an Editor script only if direct editing is technically impractical or materially less safe; explain why.
-- Do not claim to have inspected a running Unity Editor unless you actually accessed it. If integration cannot be verified, identify the exact remaining checks.
+[SETUP.md](SETUP.md) records verified configuration and workflows; [CORE_GAMEPLAY.md](docs/ai/CORE_GAMEPLAY.md) defines mechanics and acceptance; [README.md](README.md) is the public overview. Treat inherited documentation/tools as legacy evidence and validate their relevance before using them. Distinguish target requirements from implemented behavior.
 
-## Execution
-- Work as one agent. For clear tasks, implement directly; inspect only relevant files, avoid broad audits or lengthy plans unless requested.
-- Respect the current scope; do not refactor unrelated code, upgrade packages or change project settings unnecessarily.
-- Check compilation/errors with available tools; never claim Play Mode, Android builds, or visual validation without evidence.
-- Finish with a concise summary of modified files, what was verified, and any unavoidable manual steps.
+Stack: Unity 6 (`6000.6.3f1`), C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, Dreamteck Splines, and Unity CLI. Use only dependencies actually present. URP 2D is the target; current Universal 3D configuration has not been migrated.
+
+## Architecture
+
+- Inspect relevant existing code, assets, namespaces, and APIs before editing. Extend suitable services rather than introducing duplicate managers or a new framework.
+- Use a pragmatic, maintainable, service-oriented architecture. Prefer composition over inheritance; apply SOLID where useful. Avoid speculative abstractions, excessive interfaces, global mutable state, and unnecessary singletons.
+- Separate gameplay logic, presentation, input, and infrastructure. Prefer plain C# for gameplay rules/services. Use MonoBehaviour primarily for Unity lifecycle, component integration, and presentation. Use interfaces at meaningful architectural boundaries.
+- Use ScriptableObject configuration where beneficial. Inspect the existing `GameplayConfig` before extending configuration; keep balancing values configurable rather than buried in controllers.
+- Use New Input System in the input layer and expose intent to gameplay. Use Dreamteck Splines for convoy movement. Keep gameplay simulation independent of visual effects.
+- Use UniTask when appropriate; propagate cancellation and respect scope/object lifetimes. Unsubscribe events and release owned resources on disposal/destruction.
+- Use DOTween for presentation/transitions and Feel for audiovisual feedback. Feedback completion must not determine entity life or game outcomes.
+
+## Dependency injection
+
+- Use VContainer for service registration and scene dependencies. Existing composition roots are `RootLifetimeScope`, `BootstrapLifetimeScope`, and `GameLifetimeScope`; inspect registrations and initialization ordering before changing them.
+- Match service lifetimes to ownership. Container singletons do not justify static mutable state. Register lifecycle interfaces deliberately and preserve shared instance identity.
+- Reusable prefabs may serialize local components/assets, but receive scene-only references (such as the route or reactor) from their composition root. `GameObject.Find`, `FindAnyObjectByType`, and similar searches are not substitutes for DI.
+- Use `[SerializeField]` or cached `GetComponent` for prefab-local references as appropriate. Inject spawned objects through existing helpers where suitable; do not assume Unity `Start` waits for asynchronous initialization.
+
+## C# and Unity conventions
+
+- Preserve established `Game.*` namespaces, layout, braces, and spacing. Use PascalCase for types/methods/properties and `_camelCase` for private fields. Use explicit `[SerializeField]` for Inspector fields; do not refactor unrelated legacy public fields.
+- New gameplay uses XY positions and rotation around Z. Use Physics2D collision/hit detection; mixing Physics2D and Physics3D needs explicit justification. These are target requirements, not a claim that legacy scenes comply.
+- Cache frequently accessed components, avoid unnecessary hot-path allocations and `Update` methods, and pool repeatedly spawned objects where justified.
+- Keep changes focused. Do not rename namespaces, alter assemblies, upgrade packages, modify project settings, or remove legacy assets as incidental cleanup.
+
+## Unity CLI workflow
+
+- Use Unity CLI as the primary interface for supported Editor operations. Check `unity --version`, discover with `unity commands --grep <term>`, and inspect the selected command's `--help`. Never invent commands, arguments, flags, or capabilities.
+- Target this checkout explicitly using `--project-path` where supported; `open`, `build`, and `test` take a positional project path. Never drive another checkout's Editor.
+- Check `unity status --project-path . --format json` before live work. Live operations require Pipeline, currently absent. Do not silently install it or interpret unavailable integration as proof an Editor is stopped.
+- Inspect relevant assets/scenes/components before mutation. Discover connected Editor commands and their help before using them; top-level command availability does not prove a particular live command exists.
+- Validate compilation after code changes. Inspect Console errors and warnings after significant changes without clearing the user's Console. Report exact results and unavailable checks.
+- Use a temporary Editor utility when required operations are unavailable through CLI and Editor APIs are necessary. Explain why, keep it scoped, and remove temporary code afterward. See SETUP for the verified CLI baseline.
+
+## Scenes and assets
+
+- Prefer Unity Editor APIs through available CLI operations for asset changes. Do not require Unity MCP. If direct serialized editing is necessary and safer, inspect the existing schema/references first and validate the result.
+- Preserve GUIDs, `.meta` files, prefab connections, overrides, and serialized references. Never manually invent GUIDs or serialized property names; let Unity generate asset identities.
+- Wire required Inspector/component references into actual scenes/prefabs. Code alone does not complete a gameplay feature. Avoid unrelated serialization churn.
+- Never claim running Editor inspection, visual validation, Play Mode, or builds without evidence.
+
+## Validation, maintenance, and definition of done
+
+- Run checks appropriate to the change: links/diff checks for documentation, compilation and meaningful rule tests for code, reference checks and Play Mode for integrated gameplay, and device/browser checks for platform claims.
+- When implementing gameplay, cover input cancellation, independent module destruction, original-order weak-point neighbors, mutually exclusive terminal outcomes, full restart reset, and supported frame rates.
+- Keep documents focused: AGENTS defines development rules; README overview/status; SETUP environment/workflows; CORE_GAMEPLAY mechanics. Update affected documents when decisions change and avoid unnecessary duplication.
+- Work as one agent and preserve unrelated uncommitted changes. Review legacy repair/setup tools before executing them.
+- Done means authorized changes are integrated, relevant available checks pass, the Git diff is reviewed, and documentation reflects reality. Finish with modified files, verification evidence, limitations, and exact remaining manual checks. Never label planned functionality, unrun tests, or unbuilt platforms as complete.
