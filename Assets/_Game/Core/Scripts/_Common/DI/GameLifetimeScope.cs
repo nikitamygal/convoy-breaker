@@ -7,6 +7,7 @@ using Game.Core.Loadouts;
 using Game.Core.SaveLoad;
 using Game.Gameplay;
 using Game.Levels;
+using Game.Roads;
 using Game.Settings;
 using Game.Sound;
 using Game.UI;
@@ -67,6 +68,7 @@ namespace Game.Scopes
             builder.RegisterComponentInHierarchy<UIRoot>();
             builder.RegisterComponentInHierarchy<PopupWindow>();
             builder.RegisterComponentInHierarchy<BiomeCreator>();
+            builder.RegisterComponentInHierarchy<RoadCreator>();
         }
     }
 }

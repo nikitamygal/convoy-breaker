@@ -12,9 +12,9 @@ Prototype scope: one level, 6–8 convoy modules, and 30–60 second sessions.
 
 ## Technology and status
 
-Unity **6000.6.3f1**, C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, and Dreamteck Splines are present. Unity CLI supports the intended development workflow; live Editor integration still needs setup.
+Unity **6000.6.3f1**, C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, and Dreamteck Splines are present. Unity CLI connects to the Editor through Unity Pipeline.
 
-**Status: documentation initialized; gameplay implementation pending.** The repository contains inherited infrastructure, scenes, and 3D rendering configuration. URP 2D migration, orthographic XY gameplay, target controls, and Convoy Breaker gameplay are not verified as implemented. This initialization claims no completed gameplay tests or Android/WebGL builds.
+Level 01 loads Biome01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. Combat, convoy movement, URP 2D migration, and platform validation remain pending.
 
 ## Repository
 

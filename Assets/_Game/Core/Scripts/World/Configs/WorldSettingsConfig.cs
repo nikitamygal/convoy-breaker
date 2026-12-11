@@ -8,6 +8,8 @@ namespace Game.Levels
     {
         [Header("Configs")]
         public BiomeConfig BiomeConfig;
+        [SerializeField] private RoadConfig _roadConfig;
+        public RoadConfig RoadConfig => _roadConfig;
 
     }
 }

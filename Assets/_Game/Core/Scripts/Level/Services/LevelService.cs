@@ -1,6 +1,7 @@
 using Game.Biomes;
 using Game.CameraTools;
 using Game.Core.SaveLoad;
+using Game.Roads;
 using Game.Events;
 using Game.Events.Gameplay;
 using VContainer;
@@ -16,6 +17,7 @@ namespace Game.Levels
         private CameraTarget _mainTarget;
 
         [Inject] private readonly ISaveLoadService _save;
+        [Inject] private readonly RoadCreator _roadCreator;
         [Inject] private readonly BiomeCreator _biomeCreator;
         [Inject] private readonly IEventBus _eventBus;
 
@@ -41,6 +43,7 @@ namespace Game.Levels
             LevelConfig = ListConfig.GetLevelSettings(GetLevelIndex());
             if (_biomeCreator != null && LevelConfig?.WorldSettingsConfig?.BiomeConfig != null)
                 _biomeCreator.CreateBiome(LevelConfig.WorldSettingsConfig.BiomeConfig);
+            _roadCreator.CreateRoad(LevelConfig?.WorldSettingsConfig?.RoadConfig);
             OnLevelBuilt?.Invoke();
         }
 

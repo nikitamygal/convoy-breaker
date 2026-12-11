@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: 01 World
   m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.WorldSettingsConfig
   BiomeConfig: {fileID: 11400000, guid: c14cb8d6570de40d3bd785c62b6f8fc2, type: 2}
+  _roadConfig: {fileID: 11400000, guid: 6d34e6528a9cd4acaaef11855bba03f5, type: 2}
