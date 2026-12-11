@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.BiomeConfig
   DeckType: 0
   DeckPrefab: {fileID: 3855104657449383687, guid: 4175e6c60dce3406f9be930a5c4dfe80, type: 3}
-  Offset: {x: 2.89, y: 0, z: 13.57}
+  Offset: {x: 2.89, y: 0, z: 0}
   Scale: {x: 1, y: 1, z: 1}

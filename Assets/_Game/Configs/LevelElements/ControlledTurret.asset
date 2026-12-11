@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c36fce39309547e5b12f5de4ed5dd6e, type: 3}
   m_Name: ControlledTurret
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.ItemSettingsConfig
-  _uniqueKey: PlayerSphere
-  Name: Player Sphere
+  _uniqueKey: ControlledTurret
+  Name: Controlled Turret
   Description: 
   Icon: {fileID: 0}
   Rarity: 1

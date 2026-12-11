@@ -25,6 +25,7 @@ namespace Game.Roads
             }
 
             ActiveSpline = Instantiate(config.RoadPrefab, transform, false);
+            ActiveSpline.transform.localPosition += config.Offset;
         }
     }
 }

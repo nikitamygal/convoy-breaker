@@ -7,6 +7,8 @@ namespace Game.Configs
     public class RoadConfig : ScriptableObject
     {
         [SerializeField] private SplineComputer _roadPrefab;
+        public Vector3 Offset;
+
         public SplineComputer RoadPrefab => _roadPrefab;
     }
 }

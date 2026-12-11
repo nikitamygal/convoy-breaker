@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: 01 Road
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.RoadConfig
   _roadPrefab: {fileID: 1976692588637293297, guid: 8ed22bfbe46824bfe82d0df654090afd, type: 3}
+  Offset: {x: 2.89, y: 0.61, z: 0}
