@@ -12,14 +12,14 @@ namespace Game.Gameplay
         [SerializeField] private SpriteRenderer[] _sparks;
         [SerializeField] private MMFeedbacks _damageFeedback;
 
-        private ReactorHealth _health;
+        private Health _health;
         private Sequence _operating;
 
         [Inject]
-        private void Construct(ReactorHealth health)
+        private void Construct(Reactor reactor)
         {
-            _health = health;
-            _health.HealthChanged += OnDamage;
+            _health = reactor.Health;
+            _health.Damaged += OnDamage;
             if (isActiveAndEnabled)
                 UpdateOperatingState();
         }
@@ -49,13 +49,13 @@ namespace Game.Gameplay
             }
         }
 
-        private void OnDamage(int current, int maximum)
+        private void OnDamage(int damage)
         {
             if (!isActiveAndEnabled)
                 return;
 
             _damageFeedback.PlayFeedbacks();
-            if (current == 0)
+            if (_health.Current == 0)
                 StopOperating();
         }
 
@@ -74,7 +74,7 @@ namespace Game.Gameplay
         private void OnDestroy()
         {
             if (_health != null)
-                _health.HealthChanged -= OnDamage;
+                _health.Damaged -= OnDamage;
         }
     }
 }

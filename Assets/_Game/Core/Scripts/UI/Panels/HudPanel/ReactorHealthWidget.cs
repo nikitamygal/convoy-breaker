@@ -1,5 +1,7 @@
 using DG.Tweening;
-using Game.Gameplay;
+using Game.Configs;
+using Game.Events;
+using Game.Events.Gameplay;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,44 +14,38 @@ namespace Game.UI
         [SerializeField] private Image _fill;
         [SerializeField] private TMP_Text _value;
 
-        private ReactorHealth _health;
+        private IEventBus _eventBus;
         private Tween _tween;
 
         [Inject]
-        private void Construct(ReactorHealth health)
+        private void Construct(IEventBus eventBus, GameplayConfig config)
         {
-            _health = health;
-            _health.HealthChanged += OnHealthChanged;
-            Synchronize();
+            _eventBus = eventBus;
+            _eventBus.Subscribe<ReactorHealthChanged>(OnHealthChanged);
+            Display(config.ReactorStartingHealth, config.ReactorMaxHealth, false);
         }
 
-        private void OnEnable() => Synchronize();
-
-        private void Synchronize()
+        private void OnHealthChanged(ReactorHealthChanged change)
         {
-            if (_health == null)
-                return;
-
-            _fill.fillAmount = (float)_health.Current / _health.Maximum;
-            _value.text = $"{_health.Current} / {_health.Maximum}";
+            Display(change.Current, change.Maximum, isActiveAndEnabled);
         }
 
-        private void OnHealthChanged(int current, int maximum)
+        private void Display(int current, int maximum, bool animate)
         {
-            if (!isActiveAndEnabled)
-                return;
-
             _value.text = $"{current} / {maximum}";
+            float fraction = (float)current / maximum;
             _tween?.Kill();
-            _tween = _fill.DOFillAmount((float)current / maximum, 0.22f).SetEase(Ease.OutQuad);
+            if (animate)
+                _tween = _fill.DOFillAmount(fraction, 0.22f).SetEase(Ease.OutQuad);
+            else
+                _fill.fillAmount = fraction;
         }
 
-        private void OnDisable() => _tween?.Kill();
+        private void OnDisable() => _tween?.Complete();
 
         private void OnDestroy()
         {
-            if (_health != null)
-                _health.HealthChanged -= OnHealthChanged;
+            _eventBus?.Unsubscribe<ReactorHealthChanged>(OnHealthChanged);
         }
     }
 }

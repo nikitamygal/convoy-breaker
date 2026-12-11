@@ -1,5 +1,5 @@
 using AYellowpaper.SerializedCollections;
-using Game.Core.Loadouts;
+using Game.Core.Enums;
 using UnityEngine;
 
 namespace Game.Configs
@@ -32,7 +32,7 @@ namespace Game.Configs
         public float LoseDelay = 2.0f;
 
         [Header("Default Loadout")]
-        public SerializedDictionary<LoadoutSlotType, ItemSettingsConfig> DefaultLoadout = new();
+        public SerializedDictionary<ItemType, ItemSettingsConfig> DefaultLoadout = new();
 
         private void OnValidate()
         {

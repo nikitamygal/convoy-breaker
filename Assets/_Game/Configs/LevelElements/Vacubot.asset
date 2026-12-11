@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c36fce39309547e5b12f5de4ed5dd6e, type: 3}
   m_Name: Vacubot
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.ItemSettingsConfig
-  _uniqueKey: ControlledTurret
-  Name: Controlled Turret
+  _uniqueKey: Vacubot
+  Name: Vacubot
   Description: 
   Icon: {fileID: 0}
   Rarity: 1
-  Tag: 1
-  Type: 0
-  Prefab: {fileID: 1580625648221127334, guid: a6815538a2210489d8fbef9fc4d5913f, type: 3}
+  Tag: 2
+  Type: 2
+  Prefab: {fileID: 1881730327089209801, guid: 241792837b00741ca944309ac7dbceed, type: 3}
   DisplayParameters: 
   Parameters:
     _serializedList: []

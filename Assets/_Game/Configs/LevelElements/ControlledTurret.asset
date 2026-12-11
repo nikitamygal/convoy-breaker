@@ -18,7 +18,7 @@ MonoBehaviour:
   Icon: {fileID: 0}
   Rarity: 1
   Tag: 1
-  Type: 0
+  Type: 1
   Prefab: {fileID: 1580625648221127334, guid: a6815538a2210489d8fbef9fc4d5913f, type: 3}
   DisplayParameters: 
   Parameters:

@@ -1,4 +1,5 @@
 using Game.Configs;
+using Game.Core.Enums;
 
 namespace Game.Core.Loadouts
 {
@@ -11,10 +12,10 @@ namespace Game.Core.Loadouts
             _gameplayConfig = gameplayConfig;
         }
 
-        public ItemSettingsConfig GetSelectedItem(LoadoutSlotType slotType)
+        public ItemSettingsConfig GetSelectedItem(ItemType itemType)
         {
             if (_gameplayConfig?.DefaultLoadout != null
-                && _gameplayConfig.DefaultLoadout.TryGetValue(slotType, out ItemSettingsConfig defaultItem))
+                && _gameplayConfig.DefaultLoadout.TryGetValue(itemType, out ItemSettingsConfig defaultItem))
             {
                 return defaultItem;
             }

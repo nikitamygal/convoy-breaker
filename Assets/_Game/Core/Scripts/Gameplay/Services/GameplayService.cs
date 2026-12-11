@@ -5,6 +5,7 @@ using Game.Configs;
 using Game.Events;
 using Game.Events.Gameplay;
 using Game.Levels;
+using Game.Roads;
 using Game.UI;
 using MoreMountains.Tools;
 using UnityEngine;
@@ -21,8 +22,8 @@ namespace Game.Gameplay
         private CancellationTokenSource _gameOverCancellation;
         private bool _disposed;
         [Inject] private readonly ConvoyCreator _convoy;
-        [Inject] private readonly Game.Roads.RoadCreator _road;
-        [Inject] private readonly ReactorHealth _reactor;
+        [Inject] private readonly RoadCreator _road;
+        [Inject] private readonly Reactor _reactor;
 
         [Inject] private readonly ILevelService _levelService;
         [Inject] private readonly IEventBus _eventBus;
@@ -42,7 +43,7 @@ namespace Game.Gameplay
             {
                 case GameStates.Start:
                     _levelService.BuildLevel();
-                    _convoy.CreateConvoy(_road.ActiveSpline, Config, _reactor);
+                    _convoy.CreateConvoy(_road.ActiveSpline, Config, _reactor.Health);
                     GameState.ChangeState(GameStates.Play);
                     break;
                 case GameStates.Win:
@@ -92,9 +93,10 @@ namespace Game.Gameplay
 
         void IStartable.Start() => GameState.ChangeState(GameStates.Start);
 
-        public void Dispose()
+        void IDisposable.Dispose()
         {
             if (_disposed) return;
+
             _disposed = true;
             _convoy.Finished -= OnConvoyFinished;
             GameState.OnStateChange -= OnStateChange;

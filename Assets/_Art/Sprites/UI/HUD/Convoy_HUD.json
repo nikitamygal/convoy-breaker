@@ -1,0 +1,491 @@
+{
+  "size": [
+    2048,
+    2048
+  ],
+  "origin": "top-left",
+  "borderOrder": [
+    "left",
+    "bottom",
+    "right",
+    "top"
+  ],
+  "sprites": [
+    {
+      "name": "Header_BG",
+      "category": "Top",
+      "x": 8,
+      "y": 8,
+      "width": 1882,
+      "height": 280,
+      "border": [
+        290,
+        0,
+        484,
+        0
+      ]
+    },
+    {
+      "name": "Hint_BG",
+      "category": "Tutorial",
+      "x": 8,
+      "y": 304,
+      "width": 1446,
+      "height": 238,
+      "border": [
+        128,
+        0,
+        128,
+        0
+      ]
+    },
+    {
+      "name": "Aim_Line",
+      "category": "Aim",
+      "x": 1906,
+      "y": 8,
+      "width": 56,
+      "height": 1180,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Label_Hint",
+      "category": "Text",
+      "x": 8,
+      "y": 558,
+      "width": 932,
+      "height": 118,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Callout_BG",
+      "category": "WeakPoint",
+      "x": 956,
+      "y": 558,
+      "width": 724,
+      "height": 230,
+      "border": [
+        78,
+        0,
+        78,
+        0
+      ]
+    },
+    {
+      "name": "Reactor_HP_Track",
+      "category": "HP",
+      "x": 8,
+      "y": 692,
+      "width": 600,
+      "height": 84,
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "name": "Reactor_HP_Fill",
+      "category": "HP",
+      "x": 8,
+      "y": 792,
+      "width": 572,
+      "height": 58,
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "name": "Label_Priority",
+      "category": "Text",
+      "x": 596,
+      "y": 804,
+      "width": 510,
+      "height": 100,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Reactor_HD",
+      "category": "Top",
+      "x": 1122,
+      "y": 804,
+      "width": 396,
+      "height": 496,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Callout_Rule",
+      "category": "WeakPoint",
+      "x": 8,
+      "y": 866,
+      "width": 448,
+      "height": 6,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Leader",
+      "category": "WeakPoint",
+      "x": 8,
+      "y": 888,
+      "width": 404,
+      "height": 48,
+      "border": [
+        12,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "Label_Weak",
+      "category": "Text",
+      "x": 428,
+      "y": 920,
+      "width": 392,
+      "height": 100,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sample_HP_1000_of_1000",
+      "category": "Text",
+      "x": 8,
+      "y": 952,
+      "width": 376,
+      "height": 98,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Label_Enemies",
+      "category": "Text",
+      "x": 400,
+      "y": 1036,
+      "width": 362,
+      "height": 110,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lock_Frame",
+      "category": "WeakPoint",
+      "x": 1534,
+      "y": 804,
+      "width": 312,
+      "height": 296,
+      "border": [
+        98,
+        98,
+        98,
+        98
+      ]
+    },
+    {
+      "name": "Label_Reactor",
+      "category": "Text",
+      "x": 778,
+      "y": 1036,
+      "width": 302,
+      "height": 102,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sample_Enemies_7_of_7",
+      "category": "Text",
+      "x": 8,
+      "y": 1066,
+      "width": 294,
+      "height": 140,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Reactor_Glow",
+      "category": "Top",
+      "x": 1534,
+      "y": 1116,
+      "width": 208,
+      "height": 216,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Reticle",
+      "category": "Aim",
+      "x": 778,
+      "y": 1154,
+      "width": 200,
+      "height": 200,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Weak_HP_Track",
+      "category": "HP",
+      "x": 318,
+      "y": 1162,
+      "width": 196,
+      "height": 40,
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "name": "Weak_HP_Fill",
+      "category": "HP",
+      "x": 530,
+      "y": 1162,
+      "width": 180,
+      "height": 20,
+      "border": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "Reactor_Reference",
+      "category": "Top",
+      "x": 530,
+      "y": 1198,
+      "width": 140,
+      "height": 176,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Enemy_HP_Track",
+      "category": "HP",
+      "x": 1758,
+      "y": 1204,
+      "width": 164,
+      "height": 36,
+      "border": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "name": "Pause_BG",
+      "category": "Top",
+      "x": 318,
+      "y": 1218,
+      "width": 148,
+      "height": 144,
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "name": "Pause_Button",
+      "category": "Top",
+      "x": 8,
+      "y": 1222,
+      "width": 148,
+      "height": 144,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Enemy_HP_Fill",
+      "category": "HP",
+      "x": 1758,
+      "y": 1256,
+      "width": 148,
+      "height": 20,
+      "border": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "Callout_Target",
+      "category": "WeakPoint",
+      "x": 1758,
+      "y": 1292,
+      "width": 144,
+      "height": 144,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Core_Ring",
+      "category": "WeakPoint",
+      "x": 994,
+      "y": 1316,
+      "width": 140,
+      "height": 140,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Chevrons_Right",
+      "category": "Tutorial",
+      "x": 172,
+      "y": 1222,
+      "width": 130,
+      "height": 108,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Chevrons_Left",
+      "category": "Tutorial",
+      "x": 1150,
+      "y": 1316,
+      "width": 130,
+      "height": 108,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Header_Divider",
+      "category": "Top",
+      "x": 1978,
+      "y": 8,
+      "width": 8,
+      "height": 120,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Lock_Corner",
+      "category": "WeakPoint",
+      "x": 1922,
+      "y": 1256,
+      "width": 112,
+      "height": 112,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Pause_Icon",
+      "category": "Top",
+      "x": 1296,
+      "y": 1316,
+      "width": 94,
+      "height": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Aim_Dash",
+      "category": "Aim",
+      "x": 686,
+      "y": 1198,
+      "width": 48,
+      "height": 88,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
