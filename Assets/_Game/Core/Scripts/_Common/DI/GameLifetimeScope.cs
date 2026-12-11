@@ -51,6 +51,7 @@ namespace Game.Scopes
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterInstance(_gameplayConfig);
+            builder.RegisterInstance(new ReactorHealth(_gameplayConfig.ReactorMaxHealth, _gameplayConfig.ReactorStartingHealth));
             builder.RegisterInstance(_gameSettingsConfig);
             builder.RegisterInstance(_levelListConfig);
 

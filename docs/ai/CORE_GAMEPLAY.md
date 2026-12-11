@@ -29,7 +29,7 @@ Each module is an independent entity with its own health, collision representati
 
 Maintain consistent world-space movement speed along the route. Destruction must not interrupt survivors or close gaps; do not reindex living modules to remove spacing. Physical joints are unnecessary. Preserve stable original convoy order for weak-point neighbor selection.
 
-Any living module reaching the reactor triggers defeat. The reactor has no health system. Select route length, spacing, and speed together to support the intended session duration.
+Any living module reaching the reactor triggers defeat. The reactor starts at 1000/1000 HP by default. Damage updates its HUD and triggers feedback. Reaching zero raises a destruction event. Select route length, spacing, and speed together to support the intended session duration.
 
 ## Weak point
 
@@ -111,7 +111,7 @@ These are configurable hypotheses, not a verified difficulty budget. Tune after 
 
 ## Out of scope
 
-Meta progression, currency/economy, weapon upgrades, extra levels/turret types, multiplayer, monetization, advertising/analytics SDKs, complex enemy AI, reactor health, and unrelated inherited gameplay features.
+Meta progression, currency/economy, weapon upgrades, extra levels/turret types, multiplayer, monetization, advertising/analytics SDKs, complex enemy AI, and unrelated inherited gameplay features.
 
 ## Acceptance criteria (not yet validated)
 
