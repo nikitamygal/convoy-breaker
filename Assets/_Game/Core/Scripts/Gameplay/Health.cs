@@ -1,4 +1,5 @@
 using System;
+using MoreMountains.Tools;
 using UnityEngine;
 
 namespace Game.Gameplay
@@ -6,6 +7,7 @@ namespace Game.Gameplay
     public class Health : MonoBehaviour
     {
         [SerializeField, Min(1)] private int _maximum = 12;
+        [SerializeField] private MMProgressBar _progressBar;
         private int? _current;
 
         public int Maximum => _maximum;
@@ -14,10 +16,18 @@ namespace Game.Gameplay
         public event Action<int> Damaged;
         public event Action Destroyed;
 
+        private void OnEnable()
+        {
+            if (_progressBar != null)
+                _progressBar.SetBar(Current, 0, Maximum);
+        }
+
         public void Initialize(int maximum, int startingHealth)
         {
             _maximum = Mathf.Max(1, maximum);
             _current = Mathf.Clamp(startingHealth, 0, Maximum);
+            if (_progressBar != null)
+                _progressBar.SetBar(Current, 0, Maximum);
             HealthChanged?.Invoke(Current, Maximum);
         }
 
@@ -29,6 +39,8 @@ namespace Game.Gameplay
             int damage = Mathf.Min(Current, amount);
             int remaining = Current - damage;
             _current = remaining;
+            if (_progressBar != null)
+                _progressBar.UpdateBar(remaining, 0, Maximum);
             HealthChanged?.Invoke(remaining, Maximum);
             Damaged?.Invoke(damage);
             if (remaining == 0)

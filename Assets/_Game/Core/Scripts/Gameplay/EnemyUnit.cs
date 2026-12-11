@@ -11,7 +11,6 @@ namespace Game.Gameplay
         [Header("Bindings")]
         [SerializeField] private GameObject _view;
         [SerializeField] private DirectionalSprite _sprite;
-        [SerializeField] private Transform _barFill;
         [SerializeField] private GameObject _core;
 
         [Header("Feedbacks")]
@@ -31,7 +30,6 @@ namespace Game.Gameplay
             IsWeak = weak;
             _core.SetActive(weak);
             Health.Initialize(hp, hp);
-            Health.HealthChanged += UpdateBar;
             Health.Damaged += OnDamaged;
             Health.Destroyed += OnDeath;
             _follower = GetComponent<SplineFollower>();
@@ -47,11 +45,6 @@ namespace Game.Gameplay
 
         private void FaceDirection() => _sprite.Face(_follower.result.forward);
         private void OnArrival(double percent) => Arrived?.Invoke(this);
-
-        private void UpdateBar(int current, int maximum)
-        {
-            _barFill.localScale = new Vector3((float)current / maximum, 1f, 1f);
-        }
 
         private void OnDamaged(int amount)
         {
@@ -79,7 +72,6 @@ namespace Game.Gameplay
             if (_follower == null) return;
             _follower.onMotionApplied -= FaceDirection;
             _follower.onEndReached -= OnArrival;
-            Health.HealthChanged -= UpdateBar;
             Health.Damaged -= OnDamaged;
             Health.Destroyed -= OnDeath;
         }
