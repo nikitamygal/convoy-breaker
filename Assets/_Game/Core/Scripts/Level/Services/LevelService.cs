@@ -1,4 +1,4 @@
-using Game.Biomes;
+using Game.Decks;
 using Game.CameraTools;
 using Game.Core.SaveLoad;
 using Game.Roads;
@@ -18,7 +18,7 @@ namespace Game.Levels
 
         [Inject] private readonly ISaveLoadService _save;
         [Inject] private readonly RoadCreator _roadCreator;
-        [Inject] private readonly BiomeCreator _biomeCreator;
+        [Inject] private readonly DeckCreator _deckCreator;
         [Inject] private readonly IEventBus _eventBus;
 
         public event System.Action OnLevelBuilding;
@@ -41,8 +41,8 @@ namespace Game.Levels
         {
             OnLevelBuilding?.Invoke();
             LevelConfig = ListConfig.GetLevelSettings(GetLevelIndex());
-            if (_biomeCreator != null && LevelConfig?.WorldSettingsConfig?.BiomeConfig != null)
-                _biomeCreator.CreateBiome(LevelConfig.WorldSettingsConfig.BiomeConfig);
+            if (_deckCreator != null && LevelConfig?.WorldSettingsConfig?.DeckConfig != null)
+                _deckCreator.CreateDeck(LevelConfig.WorldSettingsConfig.DeckConfig);
             _roadCreator.CreateRoad(LevelConfig?.WorldSettingsConfig?.RoadConfig);
             OnLevelBuilt?.Invoke();
         }

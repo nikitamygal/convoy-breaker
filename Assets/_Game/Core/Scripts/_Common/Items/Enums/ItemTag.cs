@@ -6,8 +6,7 @@ namespace Game.Core.Enums
     public enum ItemTag
     {
         None,
-        Players,
-        Obstacles,
-        Projectiles
+        Turrents,
+        Enemies
     }
 }

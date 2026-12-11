@@ -14,7 +14,7 @@ Prototype scope: one level, 6–8 convoy modules, and 30–60 second sessions.
 
 Unity **6000.6.3f1**, C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, and Dreamteck Splines are present. Unity CLI connects to the Editor through Unity Pipeline.
 
-Level 01 loads Biome01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. A stationary reactor at the endpoint has configurable health, an animated HUD bar, and damage feedback. Combat, convoy movement, URP 2D migration, and platform validation remain pending.
+Level 01 loads Deck01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. A stationary reactor at the endpoint has configurable health, an animated HUD bar, and damage feedback. Combat, convoy movement, URP 2D migration, and platform validation remain pending.
 
 ## Repository
 

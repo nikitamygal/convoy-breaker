@@ -7,7 +7,7 @@ namespace Game.Levels
     public class WorldSettingsConfig : ScriptableObject
     {
         [Header("Configs")]
-        public BiomeConfig BiomeConfig;
+        public DeckConfig DeckConfig;
         [SerializeField] private RoadConfig _roadConfig;
         public RoadConfig RoadConfig => _roadConfig;
 

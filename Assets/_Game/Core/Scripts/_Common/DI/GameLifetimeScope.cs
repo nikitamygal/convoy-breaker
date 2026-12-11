@@ -1,6 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
-using Game.Biomes;
+using Game.Decks;
 using Game.Configs;
 using Game.Core.Input;
 using Game.Core.Loadouts;
@@ -68,7 +68,7 @@ namespace Game.Scopes
 
             builder.RegisterComponentInHierarchy<UIRoot>();
             builder.RegisterComponentInHierarchy<PopupWindow>();
-            builder.RegisterComponentInHierarchy<BiomeCreator>();
+            builder.RegisterComponentInHierarchy<DeckCreator>();
             builder.RegisterComponentInHierarchy<RoadCreator>();
         }
     }

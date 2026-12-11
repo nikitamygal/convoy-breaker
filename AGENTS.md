@@ -69,3 +69,18 @@ Stack: Unity 6 (`6000.6.3f1`), C#, URP, New Input System, VContainer, UniTask, D
 - Prefer Unity CLI and Unity Editor APIs over manual YAML editing.
 - Do not use MCP when Unity CLI provides equivalent functionality.
 - Never invent CLI commands or parameters.
+
+## Architecture rules
+
+- Always follow SOLID, DRY, and KISS: give each class one responsibility, depend on
+  clear contracts, reuse shared logic, and choose the simplest design that meets the task.
+- Preserve `RootLifetimeScope`, `BootstrapLifetimeScope`, `GameLifetimeScope`, and the
+  `EntryPoint → Loading → GamePlay` flow. Root must not retain level object references.
+- A singleton registered in `GameLifetimeScope` lives for that scope's lifetime.
+- Plain services receive constructor dependencies; MonoBehaviours use `[Inject]`.
+  Keep `Resolve` at existing composition boundaries rather than in new gameplay logic.
+- Respect `InjectMonoBehaviour` / `SceneInjector` and `InjectAndInitialize` lifecycle.
+  Do not run initialization, start callbacks, or subscriptions twice.
+  UI follows its own `GUIService → UIPanel.Init → UIElement` path.
+- Execute commands directly through services; publish completed facts through the
+  existing `IEventBus` where useful. Owners must release their subscriptions.
