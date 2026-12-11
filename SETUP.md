@@ -111,7 +111,7 @@ Current configuration is Universal **3D**:
 - Graphics Settings has no default pipeline asset (`m_CustomRenderPipeline: {fileID: 0}`); its URP global-settings map is populated.
 - Quality overrides assign `Assets/Settings/Mobile_RPAsset.asset` and `PC_RPAsset.asset`. Android/WebGL default to Mobile; Standalone to PC. Serialized current quality index is 1 (PC).
 - Both pipeline assets include a Universal 3D renderer and `Assets/_Art/Rendering/Stylized_Renderer.asset`. Renderer script GUIDs resolve to `UniversalRendererData`, not Renderer2DData.
-- `Assets/_Scenes/GamePlay.unity` has a perspective Main Camera (`orthographic: 0`) with renderer index 1. Legacy camera code follows X/Z at fixed world height.
+- `Assets/_Scenes/GamePlay.unity` uses an orthographic Main Camera with size 11 and renderer index 1. Its Cinemachine camera faces the XY plane. Level 01 loads the Biome01 background through its world and biome configs. At 9:16 the camera shows 12.375 × 22 world units.
 - Physics2D still has gravity `(0, -9.81)` and the fixed timestep is 0.02 seconds. Review gravity/body configuration for top-down movement during implementation; no physics settings were changed. Existing layers include Ground and Obstacles, which need a deliberate 2D collision policy.
 
 Target: URP **2D**, orthographic camera, XY gameplay with Z rotation, Physics2D, and one static portrait screen. Migration is **not complete** and was not attempted.
@@ -120,7 +120,7 @@ Recommended separate migration task:
 
 1. Inspect materials, renderer features, and camera dependencies.
 2. Create/select Renderer2DData using Unity APIs; assign the intended pipeline/renderer consistently for Graphics/Quality targets. Review the current missing default-pipeline assignment explicitly.
-3. Configure orthographic portrait framing and XY/Physics2D content; adapt materials, sorting, lighting, and feedback while preserving references.
+3. Verify portrait framing as XY/Physics2D content is added; adapt materials, sorting, lighting, and feedback while preserving references.
 4. Check Console, visual readability, and Android/WebGL output before gameplay acceptance.
 
 ## Infrastructure audit and cleanup backlog

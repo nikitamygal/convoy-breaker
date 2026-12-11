@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: 01 Biome
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.BiomeConfig
   BiomeType: 0
-  BiomePrefab: {fileID: 2883668243296660613, guid: 9522f12e58cd14256b6514861083c570, type: 3}
-  Offset: {x: 0, y: 0, z: 0}
+  BiomePrefab: {fileID: 3855104657449383687, guid: 4175e6c60dce3406f9be930a5c4dfe80, type: 3}
+  Offset: {x: 2.89, y: 0, z: 13.57}
   Scale: {x: 1, y: 1, z: 1}
