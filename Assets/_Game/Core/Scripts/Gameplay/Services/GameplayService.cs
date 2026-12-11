@@ -20,6 +20,9 @@ namespace Game.Gameplay
 
         private CancellationTokenSource _gameOverCancellation;
         private bool _disposed;
+        [Inject] private readonly ConvoyCreator _convoy;
+        [Inject] private readonly Game.Roads.RoadCreator _road;
+        [Inject] private readonly ReactorHealth _reactor;
 
         [Inject] private readonly ILevelService _levelService;
         [Inject] private readonly IEventBus _eventBus;
@@ -39,6 +42,7 @@ namespace Game.Gameplay
             {
                 case GameStates.Start:
                     _levelService.BuildLevel();
+                    _convoy.CreateConvoy(_road.ActiveSpline, Config, _reactor);
                     GameState.ChangeState(GameStates.Play);
                     break;
                 case GameStates.Win:
@@ -74,8 +78,15 @@ namespace Game.Gameplay
             }
         }
 
+        private void OnConvoyFinished(GameStates outcome)
+        {
+            if (GameState.CurrentState == GameStates.Play)
+                GameState.ChangeState(outcome);
+        }
+
         void IInitializable.Initialize()
         {
+            _convoy.Finished += OnConvoyFinished;
             GameState.OnStateChange += OnStateChange;
         }
 
@@ -85,6 +96,7 @@ namespace Game.Gameplay
         {
             if (_disposed) return;
             _disposed = true;
+            _convoy.Finished -= OnConvoyFinished;
             GameState.OnStateChange -= OnStateChange;
             // The async owner's finally block disposes the source after cancellation is observed.
             _gameOverCancellation?.Cancel();

@@ -21,6 +21,7 @@ namespace Game.Scopes
 {
     public class GameLifetimeScope : LifetimeScope
     {
+        [SerializeField] private ReactorHealth _reactor;
         [SerializeField] private GameplayConfig _gameplayConfig;
         [SerializeField] private GameSettingsConfig _gameSettingsConfig;
         [SerializeField] private LevelListConfig _levelListConfig;
@@ -51,7 +52,9 @@ namespace Game.Scopes
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterInstance(_gameplayConfig);
-            builder.RegisterInstance(new ReactorHealth(_gameplayConfig.ReactorMaxHealth, _gameplayConfig.ReactorStartingHealth));
+            _reactor.Initialize(_gameplayConfig.ReactorMaxHealth, _gameplayConfig.ReactorStartingHealth);
+            builder.RegisterInstance(_reactor);
+            builder.RegisterComponentInHierarchy<ConvoyCreator>();
             builder.RegisterInstance(_gameSettingsConfig);
             builder.RegisterInstance(_levelListConfig);
 

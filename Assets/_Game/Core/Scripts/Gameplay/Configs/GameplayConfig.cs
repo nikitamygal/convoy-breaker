@@ -14,6 +14,19 @@ namespace Game.Configs
         public int ReactorMaxHealth => _reactorMaxHealth;
         public int ReactorStartingHealth => _reactorStartingHealth;
 
+        [Header("Convoy")]
+        [SerializeField, Min(1)] private int _unitHealth = 12;
+        [SerializeField, Min(1)] private int _weakHealth = 4;
+        [SerializeField, Min(1)] private int _explosionDamage = 6;
+        [SerializeField, Min(0.01f)] private float _convoySpeed = 0.62f;
+        [SerializeField, Min(0.01f)] private float _convoySpacing = 1.1f;
+
+        public int UnitHealth => _unitHealth;
+        public int WeakHealth => _weakHealth;
+        public int ExplosionDamage => _explosionDamage;
+        public float ConvoySpeed => _convoySpeed;
+        public float ConvoySpacing => _convoySpacing;
+
         [Header("Delays")]
         public float WinDelay = 2.5f;
         public float LoseDelay = 2.0f;

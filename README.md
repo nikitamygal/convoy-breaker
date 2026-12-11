@@ -14,7 +14,7 @@ Prototype scope: one level, 6–8 convoy modules, and 30–60 second sessions.
 
 Unity **6000.6.3f1**, C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, and Dreamteck Splines are present. Unity CLI connects to the Editor through Unity Pipeline.
 
-Level 01 loads Deck01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. A stationary reactor at the endpoint has configurable health, an animated HUD bar, and damage feedback. Combat, convoy movement, URP 2D migration, and platform validation remain pending.
+Level 01 loads Deck01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. A stationary reactor at the endpoint has configurable health, an animated HUD bar, and damage feedback. Eight independently damageable Vacubots follow the road. Destroying the glowing core damages its surviving original neighbors. The first arrival damages the reactor and ends the run. Turret aiming and shooting, URP 2D migration, and platform validation remain pending.
 
 ## Repository
 
@@ -32,4 +32,4 @@ Start with [SETUP.md](SETUP.md). See [CORE_GAMEPLAY.md](docs/ai/CORE_GAMEPLAY.md
 
 ## AI-assisted development disclosure
 
-AI assistance was used to inspect the repository and initialize these project documents. Before assessment submission, update this section with tools used, implementation tasks assisted, human review performed, and validation actually completed. Codex implemented the reactor system, generated its sprite with ImageGen, and checked damage, HUD updates, and feedback in Unity Editor Play Mode.
+AI assistance was used to inspect the repository and initialize these project documents. Before assessment submission, update this section with tools used, implementation tasks assisted, human review performed, and validation actually completed. Codex implemented the reactor system, generated its sprite with ImageGen, and checked damage, HUD updates, and feedback in Unity Editor Play Mode. Codex also implemented the convoy and checked its movement, damage, outcomes, and retry flow in Editor Play Mode.

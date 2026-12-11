@@ -7,5 +7,8 @@ namespace Game.Core.Enums
     public enum ItemType
     {
         None,
+        Turret,
+        Enemy,
+        Reactor
     }
 }

@@ -502,6 +502,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8647505210453068334}
   - component: {fileID: 5170500432832436243}
+  - component: {fileID: 3910907366707024135}
   m_Layer: 0
   m_Name: Reactor
   m_TagString: Untagged
@@ -545,6 +546,19 @@ MonoBehaviour:
   - {fileID: 5577001971893858163}
   - {fileID: 933328612911262567}
   _damageFeedback: {fileID: 1505410730376552791}
+--- !u!114 &3910907366707024135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6061426227432587081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c9e05df3cb745fe98e377ae656378f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.ReactorHealth
+  _maximum: 12
 --- !u!1 &7098747529913448510
 GameObject:
   m_ObjectHideFlags: 0

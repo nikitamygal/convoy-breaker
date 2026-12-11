@@ -7,6 +7,7 @@ namespace Game.Core.Enums
     {
         None,
         Turrents,
-        Enemies
+        Enemies,
+        Facilities
     }
 }

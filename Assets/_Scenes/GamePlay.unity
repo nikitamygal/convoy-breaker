@@ -1009,6 +1009,7 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+  _reactor: {fileID: 8092618938296049844}
   _gameplayConfig: {fileID: 11400000, guid: 8797d26ca878e4d8db113c5256abbbd9, type: 2}
   _gameSettingsConfig: {fileID: 11400000, guid: 4b0dd45b368ce4e1488195817660f674, type: 2}
   _levelListConfig: {fileID: 11400000, guid: e1fd5bcf32b064f5eb3deeaedb5d1387, type: 2}
@@ -2971,6 +2972,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17f055c8a85c54725846e636b07c4ce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.SaveLoad.ApplicationSaveHandler
+--- !u!1 &1380560854
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1380560855}
+  - component: {fileID: 1380560856}
+  m_Layer: 0
+  m_Name: ConvoyCreator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1380560855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380560854}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2012027170}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1380560856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380560854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9045802aa4846441d8bcffe9bc31f2fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.ConvoyCreator
+  _prefab: {fileID: 5976983740348964149, guid: 241792837b00741ca944309ac7dbceed, type: 3}
 --- !u!1 &1722890651
 GameObject:
   m_ObjectHideFlags: 0
@@ -3144,6 +3190,7 @@ Transform:
   - {fileID: 1241418539}
   - {fileID: 752802647}
   - {fileID: 8092618938296049843}
+  - {fileID: 1380560855}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2057809706
@@ -3374,6 +3421,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8647505210453068334, guid: a81e0c4cf4527402296bea9db6bde14c, type: 3}
   m_PrefabInstance: {fileID: 8092618938296049842}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8092618938296049844 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3910907366707024135, guid: a81e0c4cf4527402296bea9db6bde14c, type: 3}
+  m_PrefabInstance: {fileID: 8092618938296049842}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c9e05df3cb745fe98e377ae656378f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.ReactorHealth
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

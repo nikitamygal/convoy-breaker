@@ -12,32 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f52d64a2ffc3a4143ba45e500bbe3db5, type: 3}
   m_Name: GameplayConfig
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.GameplayConfig
+  _reactorMaxHealth: 1000
+  _reactorStartingHealth: 1000
+  _unitHealth: 12
+  _weakHealth: 4
+  _explosionDamage: 6
+  _convoySpeed: 0.62
+  _convoySpacing: 1.6
   WinDelay: 1
   LoseDelay: 1
   DefaultLoadout:
     _serializedList:
     - Key: 0
       Value: {fileID: 11400000, guid: 9fab04842eaba4349a6cf6fab38ec3f0, type: 2}
-  JumpDistance: 2
-  JumpHeight: 0.65
-  JumpDuration: 0.5
-  JumpEase: 6
-  ObstacleDetectionDistance: 8
-  ObstacleLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
-  DoorOpeningDistance: 10
-  DoorOpeningDuration: 0.7
-  DoorOpeningAngle: 90
-  ExitDuration: 1
-  ExitSpinDegrees: 720
-  InitialPlayerRadius: 0.75
-  MinimumPlayerRadius: 0.2
-  MinimumProjectileRadius: 0.12
-  ProjectileChargeSpeed: 0.35
-  ProjectileSpeed: 12
-  ProjectileArcHeight: 1.5
-  ProjectileLifetime: 5
-  ProjectileExplosionRadius: 0.5
-  ProjectileRadiusMultiplier: 3
-  DefaultObstacleHealth: 1
+    - Key: 0
+      Value: {fileID: 11400000, guid: 9fab04842eaba4349a6cf6fab38ec3f0, type: 2}

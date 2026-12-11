@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This document defines **planned requirements**, not verified implementation. The repository contains reusable infrastructure and inherited 3D scenes. See [SETUP.md](../../SETUP.md) for the actual baseline and [AGENTS.md](../../AGENTS.md) for development rules.
+This document defines the target game. The convoy, reactor, damage feedback, and level outcomes have been exercised in Editor Play Mode. Turret input and shooting remain planned. The repository contains reusable infrastructure and inherited 3D scenes. See [SETUP.md](../../SETUP.md) for the actual baseline and [AGENTS.md](../../AGENTS.md) for development rules.
 
 Convoy Breaker is a mobile 2D sci-fi defense shooter: a stationary player turret protects an energy reactor from robotic convoy modules. Deliver one playable level, targeting 30–60 second sessions, Android and mobile-compatible WebGL, portrait 9:16, top-down orthographic framing, and XY gameplay with Z-axis rotation.
 
@@ -43,7 +43,7 @@ Proposed interpretation, to remain configurable:
 - Do not substitute another living module when an original neighbor is dead. At an end of the convoy, only the existing neighbor can be affected.
 - Trigger the explosion once and provide distinctive visual/audio feedback. Overlapping host/core hitboxes must not cause unintended duplicate damage from one projectile.
 
-The relationship between ordinary host damage and core damage beyond these rules remains an implementation decision; document it when selected. This interpretation is proposed, not an inflexible assessment assumption.
+The implemented Vacubot shares one Health component and one circular hitbox between the core and its host. The core replaces ordinary host HP with weak-unit HP. This interpretation is proposed, not an inflexible assessment assumption.
 
 ## Combat and configuration
 
@@ -97,7 +97,7 @@ Use clean, mobile-oriented, stylized sci-fi visuals with strong silhouettes and 
 
 | Parameter | Starting value |
 | --- | --- |
-| Convoy size | 7 modules; supported scope 6–8 |
+| Convoy size | 8 modules |
 | Target session | 30–60 seconds |
 | Ordinary module health | 12 |
 | Weak-point health | 4 |
@@ -105,7 +105,8 @@ Use clean, mobile-oriented, stylized sci-fi visuals with strong silhouettes and 
 | Fire rate | 2.5 shots/second |
 | Explosion damage per eligible neighbor | 6 |
 | Leading module arrival without interference | Approximately 55 seconds |
-| Projectile speed, convoy speed, spacing | Configure from route scale/readability; numeric values pending |
+| Convoy speed and spacing | 0.62 world units/second and 1.1 world units between centers |
+| Projectile speed | Pending shooting implementation |
 
 These are configurable hypotheses, not a verified difficulty budget. Tune after testing hit rates, weak-point usefulness, and completion duration.
 
