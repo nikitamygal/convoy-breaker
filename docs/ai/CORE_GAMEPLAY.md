@@ -72,7 +72,7 @@ Restart resets module health/original order/alive state/positions, weak-point st
 
 ## UI and UX
 
-- Remaining-module counter and individual enemy health indicators.
+- Destroyed-module counter (`destroyed / total`, starting at `0 / 8`) and individual enemy health indicators. Count chain-reaction kills and reset the counter on restart.
 - Clearly highlighted weak point and minimal first-time control guidance.
 - Victory/defeat screens with an immediate restart button.
 - Optional time indicator if beneficial; it is informational and introduces no timer-based defeat condition.

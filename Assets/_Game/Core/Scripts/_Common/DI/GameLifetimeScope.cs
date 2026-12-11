@@ -59,6 +59,7 @@ namespace Game.Scopes
 
             builder.Register<PopupWindowService>(Lifetime.Singleton).As<IPopupWindowService>();
             builder.Register<SceneInjector>(Lifetime.Singleton).As<IInitializable>().As<IStartable>();
+            builder.Register<ConvoyService>(Lifetime.Singleton).AsSelf().As<IInitializable>().As<IDisposable>();
             builder.Register<GameplayService>(Lifetime.Singleton).As<IGameplayService>().As<IInitializable>().As<IStartable>().As<IDisposable>();
             builder.Register<LoadoutService>(Lifetime.Singleton).As<ILoadoutService>();
             builder.Register<LevelService>(Lifetime.Singleton).As<ILevelService>();

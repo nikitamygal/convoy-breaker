@@ -10,11 +10,12 @@ namespace Game.Gameplay
         [SerializeField] private EnemyUnit _prefab;
         private EnemyUnit[] _units = Array.Empty<EnemyUnit>();
         private Health _reactor;
-        private int _remaining;
         private int _explosionDamage;
         private bool _running;
 
         public event Action<GameStates> Finished;
+        public event Action<int> Created;
+        public event Action<EnemyUnit> UnitKilled;
 
         public void CreateConvoy(SplineComputer road, GameplayConfig config, Health reactor)
         {
@@ -28,7 +29,6 @@ namespace Game.Gameplay
 
             _reactor = reactor;
             _units = new EnemyUnit[8];
-            _remaining = _units.Length;
             _running = true;
             _explosionDamage = config.ExplosionDamage;
             int weak = UnityEngine.Random.Range(1, _units.Length - 1);
@@ -43,19 +43,30 @@ namespace Game.Gameplay
                 unit.Killed += OnKilled;
                 unit.Arrived += OnArrived;
             }
+            Created?.Invoke(_units.Length);
         }
 
         private void OnKilled(EnemyUnit unit)
         {
             if (!_running) return;
-            _remaining--;
+            UnitKilled?.Invoke(unit);
             if (unit.IsWeak)
             {
                 DamageNeighbor(unit.OriginalIndex - 1);
                 DamageNeighbor(unit.OriginalIndex + 1);
             }
-            if (_running && _remaining == 0)
+            if (_running && AllUnitsDestroyed())
                 Finish(GameStates.Win);
+        }
+
+        private bool AllUnitsDestroyed()
+        {
+            foreach (var unit in _units)
+            {
+                if (unit.Health.Current > 0)
+                    return false;
+            }
+            return true;
         }
 
         private void DamageNeighbor(int index)

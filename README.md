@@ -14,7 +14,11 @@ Prototype scope: one level, 6–8 convoy modules, and 30–60 second sessions.
 
 Unity **6000.6.3f1**, C#, URP, New Input System, VContainer, UniTask, DOTween, More Mountains Feel/Tools, and Dreamteck Splines are present. Unity CLI connects to the Editor through Unity Pipeline.
 
-Level 01 loads Deck01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. A stationary reactor at the endpoint has configurable health, an animated HUD bar, and damage feedback. Eight independently damageable Vacubots follow the road. Destroying the glowing core damages its surviving original neighbors. The first arrival damages the reactor and ends the run. Turret aiming and shooting, URP 2D migration, and platform validation remain pending.
+Level 01 loads Deck01 and a configurable Dreamteck road in the portrait Game View. The road prefab defines the XY spline and ribbon width. Its material controls the metallic edges, dashed centerline, and terminal chevrons. A stationary reactor at the endpoint has configurable health, an animated HUD bar, and damage feedback. Eight independently damageable Vacubots follow the road. Destroying the glowing core damages its surviving original neighbors. The HUD header displays destroyed enemies (`destroyed / total`), reactor health, and pause; its counter resets on restart. The first arrival damages the reactor and ends the run. Turret aiming and shooting, URP 2D migration, and platform validation remain pending.
+
+Destroyed-enemy counts belong to the plain C# `ConvoyService`, registered once per `GameLifetimeScope`; `EnemiesCounter` reads its state and subscribes to changes. `ConvoyCreator` publishes creation and kill notifications and checks surviving unit health for victory without maintaining counters.
+
+HUD counter checks passed in Editor Play Mode for single kills, repeated damage to a dead unit, weak-point chain kills, victory, and restart. These checks used temporary disabled feedback components on runtime enemies: the current Vacubot prefab has unassigned feedback references, and its existing `EnemyUnit.OnDeath` throws after notifying the counter. Portrait header rendering was checked at 720×1280; device/browser validation remains pending.
 
 ## Repository
 
