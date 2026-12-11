@@ -1,0 +1,6 @@
+# Project-only Codex settings. Keep the model selected in VS Code.
+# No sandbox, approval, filesystem, or MCP restrictions are configured here.
+model_reasoning_effort = "medium"
+
+[agents]
+enabled = false
