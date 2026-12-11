@@ -55,3 +55,17 @@ Stack: Unity 6 (`6000.6.3f1`), C#, URP, New Input System, VContainer, UniTask, D
 - Keep documents focused: AGENTS defines development rules; README overview/status; SETUP environment/workflows; CORE_GAMEPLAY mechanics. Update affected documents when decisions change and avoid unnecessary duplication.
 - Work as one agent and preserve unrelated uncommitted changes. Review legacy repair/setup tools before executing them.
 - Done means authorized changes are integrated, relevant available checks pass, the Git diff is reviewed, and documentation reflects reality. Finish with modified files, verification evidence, limitations, and exact remaining manual checks. Never label planned functionality, unrun tests, or unbuilt platforms as complete.
+
+## Unity CLI Integration
+
+- Use Unity CLI 1.3.0 or a compatible newer version.
+- Use Unity CLI as the primary interface for Unity Editor operations.
+- Load the unity-cli and unity-pipeline skills.
+- Run Unity CLI commands from the project root.
+- Verify Editor connectivity with `unity status`.
+- Discover Editor commands using `unity command`.
+- Search available commands using `unity commands --grep`.
+- Check Console status before and after Editor modifications.
+- Prefer Unity CLI and Unity Editor APIs over manual YAML editing.
+- Do not use MCP when Unity CLI provides equivalent functionality.
+- Never invent CLI commands or parameters.
