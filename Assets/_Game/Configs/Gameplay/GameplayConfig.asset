@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.GameplayConfig
   _reactorMaxHealth: 300
   _reactorStartingHealth: 300
-  _unitHealth: 25
-  _weakHealth: 10
-  _explosionDamage: 12
+  _unitHealth: 200
+  _weakHealth: 90
+  _explosionDamage: 75
   _convoySpeed: 0.62
   _convoySpacing: 1.6
   _fireRate: 5
-  _projectileSpeed: 18
-  _projectileDamage: 1
+  _projectileSpeed: 20
+  _projectileDamage: 10
   _projectileLifetime: 3
   _aimDeadZone: 0.25
   _aimSharpness: 30
