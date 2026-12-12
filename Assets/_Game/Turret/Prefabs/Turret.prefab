@@ -112,7 +112,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.TurretShooting
   _muzzle: {fileID: 1732962975678237052}
   _projectilePool: {fileID: 6225030657865866303}
-  _shootingFeedback: {fileID: 1844621810714667591}
+  _onShootingFeedback: {fileID: 1844621810714667591}
 --- !u!114 &6225030657865866303
 MonoBehaviour:
   m_ObjectHideFlags: 0
