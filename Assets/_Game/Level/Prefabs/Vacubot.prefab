@@ -232,6 +232,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Health
   _maximum: 12
   _progressBar: {fileID: 510330062053533622}
+  _onDamageFeedbacks: {fileID: 414233729035698696}
+  _onDestroyFeedbacks: {fileID: 7797285489543293955}
 --- !u!114 &4981554210891703913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,9 +262,7 @@ MonoBehaviour:
   _view: {fileID: 754138140682354157}
   _sprite: {fileID: 8418530428703977795}
   _core: {fileID: 4137465901486999421}
-  _onDamageFeedbacks: {fileID: 0}
-  _onDestructionFeedbacks: {fileID: 0}
-  _onCoreDestructionFeedbacks: {fileID: 0}
+  _onCoreDestructionFeedbacks: {fileID: 5720946306436166600}
 --- !u!1 &1940211073041184424
 GameObject:
   m_ObjectHideFlags: 0

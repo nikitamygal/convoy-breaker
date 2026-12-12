@@ -15,10 +15,6 @@ namespace Game.UI
     public abstract class UIGameOverPanel : UIPanel, IInitializable
     {
         [Header("Visuals")]
-        [SerializeField] private Image _emojiImage;
-        [SerializeField] private List<Sprite> _emojiSprites = new();
-        [SerializeField, Min(0.01f)] private float _emojiDuration = 0.5f;
-        [SerializeField] private Ease _emojiEase = Ease.OutBounce;
         [SerializeField] private Image _titleImage;
         [FormerlySerializedAs("_perfectDuration")]
         [SerializeField, Min(0.01f)] private float _titleDuration = 0.5f;
@@ -29,7 +25,6 @@ namespace Game.UI
         [SerializeField] private MMFeedbacks _onShowFeedbacks;
 
         private CanvasGroup _canvasGroup;
-        private Vector3 _emojiScale;
         private Vector3 _titleScale;
         private Sequence _appearSequence;
         private bool _transitionStarted;
@@ -41,7 +36,6 @@ namespace Game.UI
         void IInitializable.Initialize()
         {
             _canvasGroup = GetComponent<CanvasGroup>();
-            _emojiScale = _emojiImage != null ? _emojiImage.transform.localScale : Vector3.one;
             _titleScale = _titleImage != null ? _titleImage.transform.localScale : Vector3.one;
         }
 
@@ -50,7 +44,6 @@ namespace Game.UI
             _transitionStarted = false;
             ActionButton?.Enable();
             StopAppearance();
-            SetRandomSprite(_emojiImage, _emojiSprites);
 
             base.Show();
             _onShowFeedbacks?.PlayFeedbacks();
@@ -62,11 +55,6 @@ namespace Game.UI
             _canvasGroup.alpha = 0f;
             _appearSequence = DOTween.Sequence().SetUpdate(true);
             _appearSequence.Append(_canvasGroup.DOFade(1f, _appearDuration * 0.5f));
-            if (_emojiImage != null)
-            {
-                _emojiImage.transform.localScale = _emojiScale * 0.25f;
-                _appearSequence.Insert(0f, _emojiImage.transform.DOScale(_emojiScale, _emojiDuration).SetEase(_emojiEase));
-            }
             if (_titleImage != null)
             {
                 _titleImage.transform.localScale = _titleScale * 0.25f;
@@ -121,7 +109,6 @@ namespace Game.UI
                 return;
 
             _canvasGroup.alpha = 1f;
-            if (_emojiImage != null) _emojiImage.transform.localScale = _emojiScale;
             if (_titleImage != null) _titleImage.transform.localScale = _titleScale;
         }
     }
