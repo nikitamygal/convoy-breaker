@@ -32,6 +32,8 @@ Each module is an independent entity with its own health, collision representati
 
 Maintain consistent world-space movement speed along the route. Destruction must not interrupt survivors or close gaps; do not reindex living modules to remove spacing. Physical joints are unnecessary. Preserve stable original convoy order for weak-point neighbor selection.
 
+The convoy takes eight Vacubots from the scene's PoolBoss through `PoolService`. Lethal damage stops movement and counts the kill immediately. The bot returns to the pool after 0.4 seconds so its destruction particles can play. Restart immediately returns any remaining bots and resets their health, hitboxes, visuals, and route positions for the next spawn.
+
 Any living module reaching the reactor triggers defeat. The reactor starts at 1000/1000 HP by default. Damage updates its HUD and triggers feedback. Reaching zero raises a destruction event. Select route length, spacing, and speed together to support the intended session duration.
 
 The reactor and Vacubot use the same `Health` component. Gameplay config supplies their starting and maximum HP. The reactor HUD displays whole HP and uses the actual HP fraction for its fill. Vacubot's `MMHealthBar` instantiates the world-space `RedProgressBar` prefab. Both prefabs show the damage actually applied, capped at the target's remaining HP.

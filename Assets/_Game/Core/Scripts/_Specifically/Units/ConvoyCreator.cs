@@ -1,7 +1,9 @@
 using System;
 using Dreamteck.Splines;
 using Game.Configs;
+using Game.Pool;
 using UnityEngine;
+using VContainer;
 
 namespace Game.Gameplay
 {
@@ -9,6 +11,7 @@ namespace Game.Gameplay
     {
         [SerializeField] private EnemyUnit _prefab;
         private EnemyUnit[] _units = Array.Empty<EnemyUnit>();
+        private IPoolService _poolService;
         private Health _reactor;
         private int _explosionDamage;
         private bool _running;
@@ -17,41 +20,63 @@ namespace Game.Gameplay
         public event Action<int> Created;
         public event Action<EnemyUnit> UnitKilled;
 
+        [Inject]
+        private void Construct(IPoolService poolService) => _poolService = poolService;
+
         public void CreateConvoy(SplineComputer road, GameplayConfig config, Health reactor)
         {
-            _running = false;
-            if (_reactor != null)
-                _reactor.OnDeath -= OnReactorDeath;
-
-            foreach (var previous in _units)
-            {
-                if (previous == null) continue;
-                previous.Killed -= OnKilled;
-                previous.Arrived -= OnArrived;
-                previous.gameObject.SetActive(false);
-                Destroy(previous.gameObject);
-            }
-
-            _reactor = reactor;
-            _reactor.OnDeath += OnReactorDeath;
+            ReleaseConvoy();
             _units = new EnemyUnit[8];
-            _running = true;
             _explosionDamage = config.ExplosionDamage;
             int weak = UnityEngine.Random.Range(1, _units.Length - 1);
             float spacing = Mathf.Min(config.ConvoySpacing, road.CalculateLength() / _units.Length);
             for (int i = 0; i < _units.Length; i++)
             {
-                var unit = Instantiate(_prefab, transform);
-                _units[i] = unit;
+                var unit = _poolService.SpawnInPool<EnemyUnit>(_prefab.transform, transform.position, _prefab.transform.rotation);
+                if (unit == null)
+                {
+                    ReleaseConvoy();
+                    throw new InvalidOperationException($"Could not spawn {_prefab.name} from PoolBoss for the convoy.");
+                }
+
                 bool isWeak = i == weak;
                 unit.Initialize(road, (_units.Length - 1 - i) * spacing, config.ConvoySpeed,
                     i, isWeak, isWeak ? config.WeakHealth : config.UnitHealth);
+                _units[i] = unit;
                 unit.Killed += OnKilled;
                 unit.Arrived += OnArrived;
+                unit.ReturnedToPool += OnReturnedToPool;
             }
+
+            _reactor = reactor;
+            _reactor.OnDeath += OnReactorDeath;
+            _running = true;
             Created?.Invoke(_units.Length);
             if (!_reactor.IsAlive)
                 Finish(GameStates.Lose);
+        }
+
+        private void ReleaseConvoy()
+        {
+            _running = false;
+            if (_reactor != null)
+                _reactor.OnDeath -= OnReactorDeath;
+            _reactor = null;
+
+            foreach (var unit in _units)
+            {
+                if (unit == null) continue;
+                OnReturnedToPool(unit);
+                _poolService.Despawn(unit.transform);
+            }
+        }
+
+        private void OnReturnedToPool(EnemyUnit unit)
+        {
+            _units[unit.OriginalIndex] = null;
+            unit.Killed -= OnKilled;
+            unit.Arrived -= OnArrived;
+            unit.ReturnedToPool -= OnReturnedToPool;
         }
 
         private void OnKilled(EnemyUnit unit)
@@ -79,7 +104,7 @@ namespace Game.Gameplay
 
         private void DamageNeighbor(int index)
         {
-            if (index >= 0 && index < _units.Length)
+            if (index >= 0 && index < _units.Length && _units[index] != null)
                 _units[index].Health.Damage(_explosionDamage);
         }
 
@@ -106,10 +131,6 @@ namespace Game.Gameplay
             Finished?.Invoke(outcome);
         }
 
-        private void OnDestroy()
-        {
-            if (_reactor != null)
-                _reactor.OnDeath -= OnReactorDeath;
-        }
+        private void OnDestroy() => ReleaseConvoy();
     }
 }

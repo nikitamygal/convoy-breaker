@@ -1,12 +1,13 @@
 using System;
 using Dreamteck.Splines;
+using Game.Pool;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace Game.Gameplay
 {
     [RequireComponent(typeof(SplineFollower), typeof(CircleCollider2D))]
-    public sealed class EnemyUnit : Unit
+    public sealed class EnemyUnit : Unit, IPoolSpawnHandler
     {
         [Header("Bindings")]
         [SerializeField] private GameObject _view;
@@ -22,6 +23,7 @@ namespace Game.Gameplay
         public bool IsWeak { get; private set; }
         public event Action<EnemyUnit> Killed;
         public event Action<EnemyUnit> Arrived;
+        public event Action<EnemyUnit> ReturnedToPool;
 
         protected override void Awake()
         {
@@ -37,6 +39,7 @@ namespace Game.Gameplay
         {
             OriginalIndex = index;
             IsWeak = weak;
+            _view.SetActive(true);
             _core.SetActive(weak);
             Health.Initialize(hp, hp);
             _follower.motion.applyRotation = false;
@@ -64,6 +67,15 @@ namespace Game.Gameplay
             Killed?.Invoke(this);
             if (IsWeak)
                 _onCoreDestructionFeedbacks?.PlayFeedbacks(transform.position);
+        }
+
+        void IPoolSpawnHandler.OnSpawnedFromPool() { }
+
+        void IPoolSpawnHandler.OnDespawnedToPool()
+        {
+            Stop();
+            _follower.spline = null;
+            ReturnedToPool?.Invoke(this);
         }
 
         private void OnDestroy()

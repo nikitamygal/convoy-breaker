@@ -1819,7 +1819,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dd2ab4313364af4ab376f1dbc8fd03e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::DarkTonic.CoreGameKit.PoolBoss
-  poolItems: []
+  poolItems:
+  - prefabSource: 0
+    prefabTransform: {fileID: 3391755545490254500, guid: 241792837b00741ca944309ac7dbceed, type: 3}
+    gameObject: {fileID: 0}
+    instancesToPreload: 20
+    isExpanded: 1
+    logMessages: 0
+    allowInstantiateMore: 1
+    enableNavMeshAgentOnSpawn: 0
+    delayNavMeshEnableByFrames: 1
+    itemHardLimit: 40
+    allowRecycle: 0
+    categoryName: Enemies
+    isTemporary: 0
   allowInScenePoolables: 1
   logMessages: 0
   useTextFilter: 0
