@@ -38,13 +38,13 @@ namespace Game.UI.PopupWindow
 
             _currentContent = instance;
 
-            string finalTitle = (_currentContent as IPopupContent)?.PopupTitle ?? title;
-            _popupWindow.SetTitle(finalTitle);
+            var popupContent = instance as IPopupContent;
+            _popupWindow.SetTitle(popupContent?.PopupTitle ?? title);
 
             _popupWindow.gameObject.SetActive(true);
 
             instance.Show();
-            _popupWindow.RefreshLayoutAndResize(instance.transform as RectTransform);
+            _popupWindow.RefreshLayoutAndResize(instance.transform as RectTransform, popupContent);
             _popupWindow.PlayOpen();
 
             _isOpened = true;

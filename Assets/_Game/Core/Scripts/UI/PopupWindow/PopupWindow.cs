@@ -14,7 +14,6 @@ namespace Game.UI.PopupWindow
         [Header("Refs")]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private BtnTouch _closeButton;
-        [SerializeField] private RectTransform _windowRoot;
         [SerializeField] private RectTransform _popupRect;
         [SerializeField] private RectTransform _contentRoot;
         [SerializeField] private CanvasGroup _windowCanvasGroup;
@@ -29,8 +28,23 @@ namespace Game.UI.PopupWindow
         private Tween _tween;
         private Button _dimmedButton;
         private Action _onClose;
+        private Vector2 _defaultSizeDelta;
+        private float _defaultPaddingTop;
+        private float _defaultPaddingBottom;
 
         public RectTransform ContentRoot => _contentRoot;
+
+        private void Awake()
+        {
+            _defaultSizeDelta = _popupRect.sizeDelta;
+            _defaultPaddingTop = -_contentRoot.offsetMax.y;
+            _defaultPaddingBottom = _contentRoot.offsetMin.y;
+        }
+
+        public void SetCloseButtonVisible(bool visible)
+        {
+            _closeButton.gameObject.SetActive(visible);
+        }
 
         public void BindClose(Action onClose)
         {
@@ -69,39 +83,42 @@ namespace Game.UI.PopupWindow
             if (hasTitle) _titleText.text = title;
         }
 
-        public void RefreshLayoutAndResize(RectTransform contentRect)
+        public void RefreshLayoutAndResize(RectTransform contentRect, IPopupContent popupContent = null)
         {
-            if (!_autoResizeByContent)
-                return;
+            Vector3 cachedScale = _popupRect.localScale;
+            _popupRect.localScale = Vector3.one;
 
-            if (_popupRect == null || _contentRoot == null || contentRect == null)
-                return;
+            float paddingTop = popupContent?.PaddingTop ?? _defaultPaddingTop;
+            float paddingBottom = popupContent?.PaddingBottom ?? _defaultPaddingBottom;
+            _popupRect.sizeDelta = _defaultSizeDelta;
+            _contentRoot.offsetMin = new Vector2(_contentRoot.offsetMin.x, paddingBottom);
+            _contentRoot.offsetMax = new Vector2(_contentRoot.offsetMax.x, -paddingTop);
 
-            Vector3 cachedScale = _windowRoot.localScale;
-            _windowRoot.localScale = Vector3.one;
+            if (popupContent?.FixedSize is Vector2 fixedSize)
+            {
+                _popupRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, fixedSize.x);
+                _popupRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, fixedSize.y);
+            }
+            else if (_autoResizeByContent && contentRect != null)
+            {
+                RebuildLayout(contentRect);
+                float targetHeight = GetContentHeight(contentRect) + paddingTop + paddingBottom;
+                targetHeight = Mathf.Clamp(targetHeight, _minWindowHeight, _maxWindowHeight);
+                _popupRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, targetHeight);
+            }
 
-            Canvas.ForceUpdateCanvases();
-            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+            RebuildLayout(contentRect);
+            _popupRect.localScale = cachedScale;
+        }
+
+        private void RebuildLayout(RectTransform contentRect)
+        {
+            if (contentRect != null)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+
             LayoutRebuilder.ForceRebuildLayoutImmediate(_contentRoot);
             LayoutRebuilder.ForceRebuildLayoutImmediate(_popupRect);
             Canvas.ForceUpdateCanvases();
-
-            float contentHeight = GetContentHeight(contentRect);
-
-            float topInset = Mathf.Abs(_contentRoot.offsetMax.y);
-            float bottomInset = Mathf.Abs(_contentRoot.offsetMin.y);
-
-            float targetHeight = contentHeight + topInset + bottomInset;
-            targetHeight = Mathf.Clamp(targetHeight, _minWindowHeight, _maxWindowHeight);
-
-            _popupRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, targetHeight);
-
-            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(_contentRoot);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(_popupRect);
-            Canvas.ForceUpdateCanvases();
-
-            _windowRoot.localScale = cachedScale;
         }
 
         private float GetContentHeight(RectTransform contentRect)
@@ -125,13 +142,13 @@ namespace Game.UI.PopupWindow
         {
             _tween?.Kill();
 
-            _windowRoot.localScale = _config.closedScale;
+            _popupRect.localScale = _config.closedScale;
             _background.alpha = 0f;
             _windowCanvasGroup.alpha = 0f;
             _windowCanvasGroup.blocksRaycasts = false;
 
             _tween = DOTween.Sequence()
-                .Append(_windowRoot
+                .Append(_popupRect
                     .DOScale(_config.openedScale, _config.openDuration)
                     .SetEase(_config.openEase))
                 .Join(_windowCanvasGroup
@@ -150,7 +167,7 @@ namespace Game.UI.PopupWindow
             _tween?.Kill();
 
             _tween = DOTween.Sequence()
-                .Append(_windowRoot
+                .Append(_popupRect
                     .DOScale(_config.closedScale, _config.closeDuration)
                     .SetEase(_config.closeEase))
                 .Join(_windowCanvasGroup

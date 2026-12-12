@@ -31,6 +31,9 @@ namespace Game.Settings
         [Inject] private readonly ISoundService _sound;
 
         public string PopupTitle { get; } = "Settings";
+        public Vector2? FixedSize { get; } = new Vector2(1208f, 950f);
+        public float? PaddingTop { get; } = 270f;
+        public float? PaddingBottom { get; } = 180f;
 
         #region PANEL SHOW/HIDE
         public override void Show()
