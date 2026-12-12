@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: cd9ec2e2950fda54ea1ba3f8a3deaddc
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/CustomEvents/ICgkEventReceiver.cs
+  uploadId: 940952

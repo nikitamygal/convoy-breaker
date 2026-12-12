@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 419454716e81883479add00178512055
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Materials/arrow.mat
+  uploadId: 940952

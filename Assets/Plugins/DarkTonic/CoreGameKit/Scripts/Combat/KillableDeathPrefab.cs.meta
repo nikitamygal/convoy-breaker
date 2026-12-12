@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: e120d85ff6b501449adf88df63db1178
+timeCreated: 1564773603
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Combat/KillableDeathPrefab.cs
+  uploadId: 940952

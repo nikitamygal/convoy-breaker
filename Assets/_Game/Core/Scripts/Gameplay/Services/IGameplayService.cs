@@ -7,5 +7,6 @@ namespace Game.Gameplay
     {
         public MMStateMachine<GameStates> GameState { get; set; }
         public GameplayConfig Config { get; set; }
+        void Restart();
     }
 }

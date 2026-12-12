@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: e121bde1411b84240bc764138546b3b7
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Sources/Prefabs/SyncroSpawnerGreen.prefab
+  uploadId: 940952

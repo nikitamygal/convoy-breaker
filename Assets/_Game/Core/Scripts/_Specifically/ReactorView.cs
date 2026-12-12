@@ -27,7 +27,7 @@ namespace Game.Gameplay
 
         private void OnEnable() => UpdateOperatingState();
 
-        private void OnHealthChanged(int current, int maximum)
+        private void OnHealthChanged(float current, float maximum)
         {
             if (isActiveAndEnabled)
                 UpdateOperatingState();
@@ -35,7 +35,7 @@ namespace Game.Gameplay
 
         private void UpdateOperatingState()
         {
-            bool destroyed = _health != null && _health.Current == 0;
+            bool destroyed = _health != null && !_health.IsAlive;
             _housing.sprite = destroyed ? _destroyedSprite : _activeSprite;
             if (_health != null && !destroyed)
                 StartOperating();

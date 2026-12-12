@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: c39524256dd55e642953a41629dd6798
+timeCreated: 1458720235
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/RelationsInspector/Backends/CoreGameKit/KillableEventBackend.cs
+  uploadId: 940952

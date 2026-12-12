@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 76be5fd5d777c414ea2a55e246369bb9
+TextScriptImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ReleaseNotes.txt
+  uploadId: 940952

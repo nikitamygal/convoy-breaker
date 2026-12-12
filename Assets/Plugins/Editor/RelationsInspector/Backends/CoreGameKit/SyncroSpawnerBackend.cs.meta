@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: cfbce2503eef9e44399dd62a8c8798db
+timeCreated: 1458825780
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/RelationsInspector/Backends/CoreGameKit/SyncroSpawnerBackend.cs
+  uploadId: 940952

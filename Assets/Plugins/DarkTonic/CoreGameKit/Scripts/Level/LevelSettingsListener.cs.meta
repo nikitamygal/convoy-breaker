@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c238a7651e53a464f8a6cff0f028e8e9
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Level/LevelSettingsListener.cs
+  uploadId: 940952

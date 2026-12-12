@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3223a0ca06e59e440996c5a59b102ccd
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/RelationsInspector/RelationsInspectorCGKLink.cs
+  uploadId: 940952

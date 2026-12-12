@@ -10,6 +10,6 @@ namespace Game.Events.Gameplay
 {
     public record ChangeCameraPriority(CameraSettings settings) : IGameEvent;
     public record SetCameraTarget(CameraTarget target) : IGameEvent;
-    public record ReactorHealthChanged(int Current, int Maximum) : IGameEvent;
+    public record ReactorHealthChanged(float Current, float Maximum) : IGameEvent;
     public record GameplayEnded(Game.Gameplay.GameStates Result) : IGameEvent;
 }

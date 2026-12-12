@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 905e6fa3a08c66d4586fe5ee1d641b02
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Materials/Spark.mat
+  uploadId: 940952

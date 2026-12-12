@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: c41a28ac33a559c44996533cd8da6f65
+DefaultImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/2.TriggeredSpawners.unity
+  uploadId: 940952

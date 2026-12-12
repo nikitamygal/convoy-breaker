@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 23fde4a4c3a5b854db73287cb87b0b61
+timeCreated: 1580330606
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/DarkTonic/CoreGameKit/DTCGKDefineHelper.cs
+  uploadId: 940952

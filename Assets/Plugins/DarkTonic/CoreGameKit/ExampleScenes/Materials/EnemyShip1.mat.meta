@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 76fe395decf611e469ed339a277cf1be
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Materials/EnemyShip1.mat
+  uploadId: 940952

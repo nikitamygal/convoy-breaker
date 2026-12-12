@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 28a21f0fa16749f4495a3a16f6f3e6df
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Utility/SpawnUtility.cs
+  uploadId: 940952

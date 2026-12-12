@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 31981024cff0fd947ad4b570696ed7d7
+timeCreated: 1565293223
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/DarkTonic/CoreGameKit/Combat/KillableDeathPrefabInspector.cs
+  uploadId: 940952

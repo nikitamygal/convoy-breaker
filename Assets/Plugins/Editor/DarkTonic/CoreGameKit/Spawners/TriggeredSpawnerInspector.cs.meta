@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4c43ec8ce06f3c64caa6d954027ab6a8
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/DarkTonic/CoreGameKit/Spawners/TriggeredSpawnerInspector.cs
+  uploadId: 940952

@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 1b0013735670fac4389855a520465f0e
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Prefabs/Enemy3.prefab
+  uploadId: 940952

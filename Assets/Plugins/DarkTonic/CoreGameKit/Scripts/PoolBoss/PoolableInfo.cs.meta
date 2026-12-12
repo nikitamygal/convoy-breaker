@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 715655405f7792442b10a3dc4c63ddbd
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/PoolBoss/PoolableInfo.cs
+  uploadId: 940952

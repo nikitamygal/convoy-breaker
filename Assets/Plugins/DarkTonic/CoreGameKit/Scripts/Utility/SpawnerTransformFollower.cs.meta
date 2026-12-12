@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: cef218eabacc0a541afb2f152afe11cc
+timeCreated: 1566848093
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Utility/SpawnerTransformFollower.cs
+  uploadId: 940952

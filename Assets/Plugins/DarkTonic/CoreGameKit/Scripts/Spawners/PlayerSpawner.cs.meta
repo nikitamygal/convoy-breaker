@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 014b3d8f7440fe24783e7cd3f6b5bedd
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Spawners/PlayerSpawner.cs
+  uploadId: 940952

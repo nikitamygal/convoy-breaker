@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using DamageNumbersPro;
 using Game.Configs;
 using Game.Events;
 using Game.Events.Gameplay;
@@ -42,9 +43,17 @@ namespace Game.Gameplay
             switch (GameState.CurrentState)
             {
                 case GameStates.Start:
+                    if (GameState.PreviousState is GameStates.Win or GameStates.Lose)
+                    {
+                        _guiService.Close<UIWinPanel>();
+                        _guiService.Close<UILosePanel>();
+                        DamageNumber.ClearActive(DNPType.Mesh);
+                    }
                     _levelService.BuildLevel();
+                    _reactor.ResetHealth(Config);
                     _convoy.CreateConvoy(_road.ActiveSpline, Config, _reactor.Health);
-                    GameState.ChangeState(GameStates.Play);
+                    if (GameState.CurrentState == GameStates.Start)
+                        GameState.ChangeState(GameStates.Play);
                     break;
                 case GameStates.Win:
                 case GameStates.Lose:
@@ -81,8 +90,14 @@ namespace Game.Gameplay
 
         private void OnConvoyFinished(GameStates outcome)
         {
-            if (GameState.CurrentState == GameStates.Play)
+            if (GameState.CurrentState is GameStates.Play or GameStates.Start)
                 GameState.ChangeState(outcome);
+        }
+
+        public void Restart()
+        {
+            if (!_disposed && GameState.CurrentState is (GameStates.Win or GameStates.Lose))
+                GameState.ChangeState(GameStates.Start);
         }
 
         void IInitializable.Initialize()

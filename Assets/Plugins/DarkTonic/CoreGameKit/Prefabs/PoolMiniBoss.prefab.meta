@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c7942e189995cab48879e31a1878001d
+timeCreated: 1587499771
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Prefabs/PoolMiniBoss.prefab
+  uploadId: 940952

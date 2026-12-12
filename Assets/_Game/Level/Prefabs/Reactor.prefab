@@ -92,6 +92,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &771124698590418841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4602372179848410438}
+  m_Layer: 0
+  m_Name: Damage Number Anchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4602372179848410438
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771124698590418841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.1, y: 1.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8647505210453068334}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2570207687251248329
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,6 +1170,7 @@ Transform:
   m_Children:
   - {fileID: 2941708994912927596}
   - {fileID: 8370401438062280118}
+  - {fileID: 4602372179848410438}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &4729888076773867409
@@ -1189,10 +1221,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3678d80b38277429abb6f2ad0c70365b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Health
-  _maximum: 1000
-  _progressBar: {fileID: 0}
+  _healthInitial: 1000
+  _healthMax: 1000
+  _feedbackIsProportionalToDamage: 0
+  _resetHealthOnEnable: 0
+  _disableModelOnDeath: 0
+  _model: {fileID: 0}
+  _destroyOnDeath: 0
+  _delayBeforeDestruction: 0
+  _disableColliderOnDeath: 1
+  _changeLayerOnDeath: 0
+  _layerOnDeath:
+    _layerIndex: 0
+  _showHealthBarOnDamage: 0
+  _showDamageNumber: 1
+  _damageNumber: {fileID: 5690839230997581236, guid: 96cc98c37c25540e49ed461476cb659f, type: 3}
+  _damageNumberSpawnPoint: {fileID: 4602372179848410438}
   _onDamageFeedbacks: {fileID: 1505410730376552791}
-  _onDestroyFeedbacks: {fileID: 6282866344279356330}
+  _onDeathFeedbacks: {fileID: 6282866344279356330}
 --- !u!114 &8119281566744748687
 MonoBehaviour:
   m_ObjectHideFlags: 0

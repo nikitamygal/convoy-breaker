@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: cbb5d950cc32d46409163532405113b7
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/DarkTonic/CoreGameKit/WorldVariables/WorldVariableInspector.cs
+  uploadId: 940952

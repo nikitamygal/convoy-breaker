@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 085707e7e6d158f4484dc199269a3d37
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Scripts/KillableSubclass.cs
+  uploadId: 940952

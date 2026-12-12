@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ec0fb3c188bb325418679f34c43c4f0a
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Scripts/KW_Fighter1.cs
+  uploadId: 940952

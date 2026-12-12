@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: fd93a2f9d8db514408650e81833244a3
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/RelationsInspector/RelationsInspectorResources/RIWindowLightSkin.asset
+  uploadId: 940952

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e69bc16a7c4e9a64fb7539c80e2a23c6
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Scripts/KW_Instructions2.cs
+  uploadId: 940952

@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 24a9fe32d815df14fae1698f34e036cf
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/RelationsInspector/RelationsInspectorResources/RIWindowDarkSkin.asset
+  uploadId: 940952

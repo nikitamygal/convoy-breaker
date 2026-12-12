@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 8087fbd933ec9354c956aa8f5dd2719a
+DefaultImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/6.Unity_4.6_UI.unity
+  uploadId: 940952

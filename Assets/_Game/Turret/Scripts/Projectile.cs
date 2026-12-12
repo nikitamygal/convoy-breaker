@@ -52,7 +52,7 @@ namespace Game.Gameplay
             for (int i = 0; i < count; i++)
             {
                 var enemy = _hits[i].collider.GetComponentInParent<EnemyUnit>();
-                if (enemy == null || !enemy.Health.isActiveAndEnabled || enemy.Health.Current == 0 ||
+                if (enemy == null || !enemy.Health.CanTakeDamageThisFrame() ||
                     _hits[i].distance >= nearest) continue;
                 target = enemy.Health;
                 nearest = _hits[i].distance;

@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 1f5b4c091dd641f4bb01a75d14957545
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Prefabs/Fighter2.prefab
+  uploadId: 940952

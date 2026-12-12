@@ -19,8 +19,13 @@ namespace Game.Gameplay
 
         public void CreateConvoy(SplineComputer road, GameplayConfig config, Health reactor)
         {
+            _running = false;
+            if (_reactor != null)
+                _reactor.OnDeath -= OnReactorDeath;
+
             foreach (var previous in _units)
             {
+                if (previous == null) continue;
                 previous.Killed -= OnKilled;
                 previous.Arrived -= OnArrived;
                 previous.gameObject.SetActive(false);
@@ -28,6 +33,7 @@ namespace Game.Gameplay
             }
 
             _reactor = reactor;
+            _reactor.OnDeath += OnReactorDeath;
             _units = new EnemyUnit[8];
             _running = true;
             _explosionDamage = config.ExplosionDamage;
@@ -44,6 +50,8 @@ namespace Game.Gameplay
                 unit.Arrived += OnArrived;
             }
             Created?.Invoke(_units.Length);
+            if (!_reactor.IsAlive)
+                Finish(GameStates.Lose);
         }
 
         private void OnKilled(EnemyUnit unit)
@@ -63,7 +71,7 @@ namespace Game.Gameplay
         {
             foreach (var unit in _units)
             {
-                if (unit.Health.Current > 0)
+                if (unit != null && unit.Health.IsAlive)
                     return false;
             }
             return true;
@@ -72,22 +80,36 @@ namespace Game.Gameplay
         private void DamageNeighbor(int index)
         {
             if (index >= 0 && index < _units.Length)
-                _units[index].Health.TakeDamage(_explosionDamage);
+                _units[index].Health.Damage(_explosionDamage);
         }
 
         private void OnArrived(EnemyUnit unit)
         {
-            if (!_running || unit.Health.Current == 0) return;
-            unit.DamageDealer.DealDamage(_reactor);
-            Finish(GameStates.Lose);
+            if (unit.Health.IsAlive)
+                Finish(GameStates.Lose, unit);
         }
 
-        private void Finish(GameStates outcome)
+        private void OnReactorDeath() => Finish(GameStates.Lose);
+
+        private void Finish(GameStates outcome, EnemyUnit arrivingUnit = null)
         {
+            if (!_running) return;
+
             _running = false;
+            if (arrivingUnit != null)
+                arrivingUnit.DamageDealer.DealDamage(_reactor);
+
+            _reactor.DamageDisabled();
             foreach (var unit in _units)
-                unit.Stop();
+                if (unit != null)
+                    unit.Stop();
             Finished?.Invoke(outcome);
+        }
+
+        private void OnDestroy()
+        {
+            if (_reactor != null)
+                _reactor.OnDeath -= OnReactorDeath;
         }
     }
 }

@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using DG.Tweening;
-using Game.GameFSM;
-using Game.GameFSM.States;
+using Game.Gameplay;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -29,7 +27,7 @@ namespace Game.UI
         private Sequence _appearSequence;
         private bool _transitionStarted;
 
-        [Inject] private readonly GameStateMachine _stateMachine;
+        [Inject] private readonly IGameplayService _gameplay;
 
         protected abstract BtnTouch ActionButton { get; }
 
@@ -62,15 +60,6 @@ namespace Game.UI
             }
         }
 
-        private static void SetRandomSprite(Image image, List<Sprite> sprites)
-        {
-            if (image == null || sprites == null || sprites.Count == 0)
-                return;
-
-            Sprite sprite = sprites[Random.Range(0, sprites.Count)];
-            if (sprite != null) image.sprite = sprite;
-        }
-
         protected virtual void OnEnable()
         {
             if (ActionButton != null)
@@ -98,7 +87,7 @@ namespace Game.UI
 
         protected virtual void OnContinue()
         {
-            _stateMachine.Enter<GameplayState>();
+            _gameplay.Restart();
         }
 
         private void StopAppearance()

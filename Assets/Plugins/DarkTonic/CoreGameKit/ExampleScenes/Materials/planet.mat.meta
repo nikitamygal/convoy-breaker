@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 3a8dfa039742b9b49909256c5c185fde
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Materials/planet.mat
+  uploadId: 940952

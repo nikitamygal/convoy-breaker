@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 34651b421147499458024b10bf12a645
+DefaultImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/3.EnemyGetsTougher_ClickDamage.unity
+  uploadId: 940952

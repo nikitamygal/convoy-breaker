@@ -34,6 +34,8 @@ Maintain consistent world-space movement speed along the route. Destruction must
 
 Any living module reaching the reactor triggers defeat. The reactor starts at 1000/1000 HP by default. Damage updates its HUD and triggers feedback. Reaching zero raises a destruction event. Select route length, spacing, and speed together to support the intended session duration.
 
+The reactor and Vacubot use the same `Health` component. Gameplay config supplies their starting and maximum HP. The reactor HUD displays whole HP and uses the actual HP fraction for its fill. Vacubot's `MMHealthBar` instantiates the world-space `RedProgressBar` prefab. Both prefabs show the damage actually applied, capped at the target's remaining HP.
+
 `ReactorView` displays `reactor_active.png` while the reactor is alive and `reactor_destroyed.png` at zero HP, with operating glow and sparks disabled. Restoring health restores the active appearance. Sprite switching, re-enabling, and health reset were verified in Editor Play Mode.
 
 ## Weak point
@@ -81,9 +83,13 @@ One static portrait gameplay screen shows the complete route without camera scro
 | Victory | All modules destroyed; show result and restart. |
 | Defeat | A surviving module reaches the reactor; show result and restart. |
 
-Terminal states stop gameplay interactions, firing, further damage, and convoy movement. Commit exactly one outcome; later callbacks must not replace it. Specify deterministic ordering for a final hit and reactor arrival in the same simulation step during implementation, and test it.
+Terminal states stop gameplay interactions, firing, further damage, and convoy movement. The first callback that commits a result wins. A living module reaching the reactor commits defeat before applying its arrival damage. Depleting the reactor during play also commits defeat. Later callbacks cannot replace a committed result.
 
 Restart resets module health/original order/alive state/positions, weak-point state, projectiles/pools, route progress, input ownership and fire cadence, counters/timer, result UI, and active feedback/async work. Repeated restarts must not accumulate subscriptions or stale callbacks.
+
+The result buttons start the next run in the loaded gameplay scene. Retry keeps the current level index. The victory button advances the index before rebuilding the level.
+
+Unity 6000.6.3f1 Play Mode checks covered projectile damage, original-order weak-point neighbors, reactor damage and destruction, victory and defeat, and the Retry button. Source-specific invulnerability was also checked at simulated 30, 60, and 120 FPS. Android and WebGL behavior remain unverified for this change.
 
 ## UI and UX
 

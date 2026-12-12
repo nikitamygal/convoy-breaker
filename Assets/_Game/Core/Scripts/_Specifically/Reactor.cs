@@ -13,15 +13,17 @@ namespace Game.Gameplay
         public Health Health { get; private set; }
 
         [Inject]
-        private void Construct(IEventBus eventBus, GameplayConfig config)
+        private void Construct(IEventBus eventBus)
         {
             _eventBus = eventBus;
             Health = GetComponent<Health>();
             Health.HealthChanged += OnHealthChanged;
-            Health.Initialize(config.ReactorMaxHealth, config.ReactorStartingHealth);
         }
 
-        private void OnHealthChanged(int current, int maximum)
+        public void ResetHealth(GameplayConfig config) =>
+            Health.Initialize(config.ReactorMaxHealth, config.ReactorStartingHealth);
+
+        private void OnHealthChanged(float current, float maximum)
         {
             _eventBus.Trigger(new ReactorHealthChanged(current, maximum));
         }

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d0fa3d00bb3a59f4da4a26d7656e45c4
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Music/WaveMusicChangerListener.cs
+  uploadId: 940952

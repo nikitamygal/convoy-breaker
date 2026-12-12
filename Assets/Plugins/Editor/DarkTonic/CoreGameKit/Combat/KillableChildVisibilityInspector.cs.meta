@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4d95f0e7562acc64ea483e3734c3002b
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/DarkTonic/CoreGameKit/Combat/KillableChildVisibilityInspector.cs
+  uploadId: 940952

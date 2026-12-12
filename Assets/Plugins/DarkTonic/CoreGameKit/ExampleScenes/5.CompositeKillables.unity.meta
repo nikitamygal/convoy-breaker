@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b73aa14e55d1af9449f647d6b63638de
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/5.CompositeKillables.unity
+  uploadId: 940952

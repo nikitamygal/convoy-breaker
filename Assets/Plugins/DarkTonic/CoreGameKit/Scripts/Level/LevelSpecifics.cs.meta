@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: de70e78f25e083649a442feab09b55e1
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Level/LevelSpecifics.cs
+  uploadId: 940952

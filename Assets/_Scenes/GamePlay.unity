@@ -1775,6 +1775,79 @@ MonoBehaviour:
   m_ReferenceOrientation: 0
   m_Edges: 1
   m_Alignment: 2
+--- !u!1 &762482896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 762482897}
+  - component: {fileID: 762482898}
+  m_Layer: 0
+  m_Name: PoolBoss
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &762482897
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762482896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1205513007}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &762482898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762482896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd2ab4313364af4ab376f1dbc8fd03e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::DarkTonic.CoreGameKit.PoolBoss
+  poolItems: []
+  allowInScenePoolables: 1
+  logMessages: 0
+  useTextFilter: 0
+  showLegend: 1
+  textFilter: 
+  autoAddMissingPoolItems: 0
+  allowDespawningInactive: 0
+  newCategoryName: Enemies
+  addToCategoryName: New Category
+  newItemPrefabSource: 0
+  framesForInit: 1
+  fireCompletedCustomEvent: 0
+  completedCustomEvents: []
+  listener: {fileID: 0}
+  autoCreatePools: 1
+  _changes: 0
+  _categories:
+  - CatName: '[Uncategorized]'
+    IsExpanded: 1
+    IsEditing: 0
+    ProspectiveName: '[Uncategorized]'
+    CatIsTemporary: 0
+  - CatName: Enemies
+    IsExpanded: 1
+    IsEditing: 0
+    ProspectiveName: Enemies
+    CatIsTemporary: 0
+  IsPhotonNetworked: 0
 --- !u!1 &771045312
 GameObject:
   m_ObjectHideFlags: 0
@@ -2621,6 +2694,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 762482897}
   - {fileID: 13338591}
   - {fileID: 827074104}
   - {fileID: 593324714}

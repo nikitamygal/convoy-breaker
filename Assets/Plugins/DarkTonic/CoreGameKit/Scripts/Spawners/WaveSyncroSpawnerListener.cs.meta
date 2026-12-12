@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fdab8cc50ac0b294c9a44f3b9791fa36
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Spawners/WaveSyncroSpawnerListener.cs
+  uploadId: 940952

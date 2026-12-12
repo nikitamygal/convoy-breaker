@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3fd2a3322a108f342ae7815e25fd343f
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Wave/TrigSpawnerWaiterSpecifics.cs
+  uploadId: 940952

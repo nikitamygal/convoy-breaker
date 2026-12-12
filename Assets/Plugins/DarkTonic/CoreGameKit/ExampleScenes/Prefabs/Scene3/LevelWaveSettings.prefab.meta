@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 92eadd7c7d6bc884ea9c959958e4ff80
+timeCreated: 1570562642
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Prefabs/Scene3/LevelWaveSettings.prefab
+  uploadId: 940952

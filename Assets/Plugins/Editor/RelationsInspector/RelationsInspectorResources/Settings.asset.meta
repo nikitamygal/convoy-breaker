@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 1c8d19f1513e8834cbdb35e10522b4c3
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/RelationsInspector/RelationsInspectorResources/Settings.asset
+  uploadId: 940952

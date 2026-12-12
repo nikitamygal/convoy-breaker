@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 481702381f551f24da032fff47e64e38
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Materials/Shot1.mat
+  uploadId: 940952

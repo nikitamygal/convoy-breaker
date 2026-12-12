@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b9c3a55103e442f4c975683c3d17b753
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Despawners/TriggeredDespawner.cs
+  uploadId: 940952

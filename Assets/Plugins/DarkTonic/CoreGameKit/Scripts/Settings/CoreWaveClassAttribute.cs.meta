@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7014f72085ccba5458670c42af4b4b18
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Settings/CoreWaveClassAttribute.cs
+  uploadId: 940952

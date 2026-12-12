@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 99cf1700eb542994ca008f6dffcf88ad
+DefaultImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/1.TimedAndEliminationWaves.unity
+  uploadId: 940952

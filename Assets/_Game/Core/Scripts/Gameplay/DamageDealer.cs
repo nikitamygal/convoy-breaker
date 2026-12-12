@@ -7,6 +7,6 @@ namespace Game.Gameplay
         [SerializeField, Min(1)] private int _damage = 100;
         public void Configure(int damage) => _damage = Mathf.Max(1, damage);
 
-        public void DealDamage(Health target) => target.TakeDamage(_damage);
+        public void DealDamage(Health target) => target.Damage(_damage);
     }
 }

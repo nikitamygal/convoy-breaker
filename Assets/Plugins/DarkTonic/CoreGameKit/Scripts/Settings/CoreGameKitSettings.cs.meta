@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 7c987aaa45e43e746b72bcf5f292c133
+timeCreated: 1583941420
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Settings/CoreGameKitSettings.cs
+  uploadId: 940952

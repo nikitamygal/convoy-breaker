@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 21407d83b128e3345ac6d3ce24850d85
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/Spawners/TrigSpawnTracker.cs
+  uploadId: 940952

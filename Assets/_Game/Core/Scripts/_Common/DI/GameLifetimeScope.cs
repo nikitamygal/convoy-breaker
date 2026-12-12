@@ -7,6 +7,7 @@ using Game.Core.Loadouts;
 using Game.Core.SaveLoad;
 using Game.Gameplay;
 using Game.Levels;
+using Game.Pool;
 using Game.Roads;
 using Game.Settings;
 using Game.Sound;
@@ -60,6 +61,7 @@ namespace Game.Scopes
             builder.RegisterInstance(_levelListConfig);
 
             builder.Register<PopupWindowService>(Lifetime.Singleton).As<IPopupWindowService>();
+            builder.Register<PoolService>(Lifetime.Scoped).As<IPoolService>();
             builder.Register<SceneInjector>(Lifetime.Singleton).As<IInitializable>().As<IStartable>();
             builder.Register<ConvoyService>(Lifetime.Singleton).AsSelf().As<IInitializable>().As<IDisposable>();
             builder.Register<GameplayService>(Lifetime.Singleton).As<IGameplayService>().As<IInitializable>().As<IStartable>().As<IDisposable>();

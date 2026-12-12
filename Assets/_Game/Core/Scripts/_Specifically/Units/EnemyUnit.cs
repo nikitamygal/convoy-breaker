@@ -17,10 +17,21 @@ namespace Game.Gameplay
         [SerializeField] private MMFeedbacks _onCoreDestructionFeedbacks;
 
         private SplineFollower _follower;
+        private CircleCollider2D _hitbox;
         public int OriginalIndex { get; private set; }
         public bool IsWeak { get; private set; }
         public event Action<EnemyUnit> Killed;
         public event Action<EnemyUnit> Arrived;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _follower = GetComponent<SplineFollower>();
+            _hitbox = GetComponent<CircleCollider2D>();
+            Health.OnDeath += OnDeath;
+            _follower.onMotionApplied += FaceDirection;
+            _follower.onEndReached += OnArrival;
+        }
 
         public void Initialize(SplineComputer road, float distance, float speed, int index, bool weak, int hp)
         {
@@ -28,13 +39,9 @@ namespace Game.Gameplay
             IsWeak = weak;
             _core.SetActive(weak);
             Health.Initialize(hp, hp);
-            Health.Destroyed += OnDeath;
-            _follower = GetComponent<SplineFollower>();
             _follower.motion.applyRotation = false;
             _follower.spline = road;
             _follower.RebuildImmediate();
-            _follower.onMotionApplied += FaceDirection;
-            _follower.onEndReached += OnArrival;
             _follower.SetDistance(distance);
             _follower.followSpeed = speed;
             _follower.follow = true;
@@ -46,8 +53,8 @@ namespace Game.Gameplay
         public void Stop()
         {
             _follower.follow = false;
-            Health.enabled = false;
-            GetComponent<CircleCollider2D>().enabled = false;
+            Health.DamageDisabled();
+            _hitbox.enabled = false;
         }
 
         private void OnDeath()
@@ -64,7 +71,7 @@ namespace Game.Gameplay
             if (_follower == null) return;
             _follower.onMotionApplied -= FaceDirection;
             _follower.onEndReached -= OnArrival;
-            Health.Destroyed -= OnDeath;
+            Health.OnDeath -= OnDeath;
         }
     }
 }

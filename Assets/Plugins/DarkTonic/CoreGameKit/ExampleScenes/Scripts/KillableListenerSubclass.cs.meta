@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d84d8f7d39b551849b805b680e21c248
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/ExampleScenes/Scripts/KillableListenerSubclass.cs
+  uploadId: 940952

@@ -30,10 +30,10 @@ namespace Game.UI
             Display(change.Current, change.Maximum, isActiveAndEnabled);
         }
 
-        private void Display(int current, int maximum, bool animate)
+        private void Display(float current, float maximum, bool animate)
         {
-            _value.text = $"{current} / {maximum}";
-            float fraction = (float)current / maximum;
+            _value.text = $"{Mathf.CeilToInt(current)} / {Mathf.CeilToInt(maximum)}";
+            float fraction = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
             _tween?.Kill();
             if (animate)
                 _tween = _fill.DOFillAmount(fraction, 0.22f).SetEase(Ease.OutQuad);

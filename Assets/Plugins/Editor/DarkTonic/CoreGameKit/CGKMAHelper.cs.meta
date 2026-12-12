@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: bf0eb555b9aa125408812790a931ab56
+timeCreated: 1581911546
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/Editor/DarkTonic/CoreGameKit/CGKMAHelper.cs
+  uploadId: 940952

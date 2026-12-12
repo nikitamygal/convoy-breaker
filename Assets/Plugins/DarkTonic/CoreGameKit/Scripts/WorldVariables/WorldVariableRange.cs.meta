@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0907b6e28c2f7d44cbf02880f0ef6a9f
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 6640
+  packageName: Core GameKit
+  packageVersion: 3.2.9.7
+  assetPath: Assets/Plugins/DarkTonic/CoreGameKit/Scripts/WorldVariables/WorldVariableRange.cs
+  uploadId: 940952
