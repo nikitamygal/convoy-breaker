@@ -19,7 +19,7 @@ MonoBehaviour:
   _explosionDamage: 75
   _convoySpeed: 0.62
   _convoySpacing: 1.6
-  _fireRate: 5
+  _fireRate: 10
   _projectileSpeed: 20
   _projectileDamage: 10
   _projectileLifetime: 3

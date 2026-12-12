@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60c959212eeca4b7fad9ad6902eab252, type: 3}
   m_Name: GameSettingsConfig
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.GameSettingsConfig
-  DefaultMusicVolume: 0.5
+  DefaultMusicVolume: 0.1
   DefaultSoundVolume: 0.5
   SoundVolumeMultiplier: 1

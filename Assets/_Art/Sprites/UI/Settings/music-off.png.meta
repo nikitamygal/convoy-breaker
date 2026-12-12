@@ -3,8 +3,8 @@ guid: 8f45b2141ec1c4b8694cb24615e02765
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 41393836177378026
-    second: "ChatGPT Image 20 \u0441\u0435\u043D\u0442. 2026 \u0433., 13_17_03_0"
+      213: -8574782953772115437
+    second: music-off_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 128
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "ChatGPT Image 20 \u0441\u0435\u043D\u0442. 2026 \u0433., 13_17_03_0"
+      name: music-off_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1254
-        height: 1254
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aea4e35897f039000800000000000000
-      internalID: 41393836177378026
+      spriteID: 31a965ea550400980800000000000000
+      internalID: -8574782953772115437
       vertices: []
       indices: 
       edges: []

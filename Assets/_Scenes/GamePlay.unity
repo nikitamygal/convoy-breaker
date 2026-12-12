@@ -1379,7 +1379,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &593324714
 Transform:
   m_ObjectHideFlags: 0
@@ -3125,7 +3125,7 @@ MonoBehaviour:
           ButtonText: Automatic Shaker Setup
         Owner: {fileID: 1316944995}
         DebugActive: 0
-        Sfx: {fileID: 8300000, guid: 5104a65861b9d44f09aab4200cf6a635, type: 3}
+        Sfx: {fileID: 8300000, guid: 00fcc8a5126ef4a05aebde8c3e419fd4, type: 3}
         RandomSfx: []
         TestPlayButton:
           ButtonText: Debug Play Sound
