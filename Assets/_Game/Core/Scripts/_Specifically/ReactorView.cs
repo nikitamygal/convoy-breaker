@@ -7,6 +7,9 @@ namespace Game.Gameplay
 {
     public sealed class ReactorView : InjectMonoBehaviour
     {
+        [SerializeField] private SpriteRenderer _housing;
+        [SerializeField] private Sprite _activeSprite;
+        [SerializeField] private Sprite _destroyedSprite;
         [SerializeField] private SpriteRenderer _glow;
         [SerializeField] private SpriteRenderer[] _sparks;
 
@@ -17,16 +20,24 @@ namespace Game.Gameplay
         private void Construct(Reactor reactor)
         {
             _health = reactor.Health;
-            _health.Destroyed += StopOperating;
+            _health.HealthChanged += OnHealthChanged;
             if (isActiveAndEnabled)
                 UpdateOperatingState();
         }
 
         private void OnEnable() => UpdateOperatingState();
 
+        private void OnHealthChanged(int current, int maximum)
+        {
+            if (isActiveAndEnabled)
+                UpdateOperatingState();
+        }
+
         private void UpdateOperatingState()
         {
-            if (_health != null && _health.Current > 0)
+            bool destroyed = _health != null && _health.Current == 0;
+            _housing.sprite = destroyed ? _destroyedSprite : _activeSprite;
+            if (_health != null && !destroyed)
                 StartOperating();
             else
                 StopOperating();
@@ -34,6 +45,9 @@ namespace Game.Gameplay
 
         private void StartOperating()
         {
+            if (_operating != null)
+                return;
+
             _glow.enabled = true;
             _operating = DOTween.Sequence().SetLoops(-1);
             _operating.Append(_glow.DOFade(0.55f, 0.9f).SetLoops(2, LoopType.Yoyo));
@@ -62,7 +76,7 @@ namespace Game.Gameplay
         private void OnDestroy()
         {
             if (_health != null)
-                _health.Destroyed -= StopOperating;
+                _health.HealthChanged -= OnHealthChanged;
         }
     }
 }

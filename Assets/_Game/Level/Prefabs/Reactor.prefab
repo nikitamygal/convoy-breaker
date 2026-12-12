@@ -1217,6 +1217,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a7376427bab84c50b7521cc0f5e7cee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.ReactorView
+  _housing: {fileID: 7609883870005666410}
+  _activeSprite: {fileID: 21300000, guid: a6117cbf49bd8408cac1b356dd7d1f62, type: 3}
+  _destroyedSprite: {fileID: 21300000, guid: 5c541aa45d50a43018e5de6b152ec873, type: 3}
   _glow: {fileID: 3294196300813328608}
   _sparks:
   - {fileID: 1835993092647817876}

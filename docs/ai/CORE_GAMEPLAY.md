@@ -34,6 +34,8 @@ Maintain consistent world-space movement speed along the route. Destruction must
 
 Any living module reaching the reactor triggers defeat. The reactor starts at 1000/1000 HP by default. Damage updates its HUD and triggers feedback. Reaching zero raises a destruction event. Select route length, spacing, and speed together to support the intended session duration.
 
+`ReactorView` displays `reactor_active.png` while the reactor is alive and `reactor_destroyed.png` at zero HP, with operating glow and sparks disabled. Restoring health restores the active appearance. Sprite switching, re-enabling, and health reset were verified in Editor Play Mode.
+
 ## Weak point
 
 One module contains a conspicuous vulnerable energy core, readable as a priority target without extensive instructions.
