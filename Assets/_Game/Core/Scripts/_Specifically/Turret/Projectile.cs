@@ -9,7 +9,10 @@ namespace Game.Gameplay
     {
         [SerializeField, Min(0.001f)] private float _radius = 0.06f;
         [SerializeField] private LayerMask _hitMask = ~0;
-        [SerializeField] private MMF_Player _impactFeedback;
+
+        [Header("Feedbacks")]
+        [SerializeField] private MMFeedbacks _impactFeedback;
+
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[32];
         private DamageDealer _damageDealer;
         private IGameplayService _gameplay;

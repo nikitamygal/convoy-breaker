@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f52d64a2ffc3a4143ba45e500bbe3db5, type: 3}
   m_Name: GameplayConfig
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.GameplayConfig
-  _reactorMaxHealth: 1000
-  _reactorStartingHealth: 1000
-  _unitHealth: 12
-  _weakHealth: 4
-  _explosionDamage: 6
+  _reactorMaxHealth: 300
+  _reactorStartingHealth: 300
+  _unitHealth: 25
+  _weakHealth: 10
+  _explosionDamage: 12
   _convoySpeed: 0.62
   _convoySpacing: 1.6
-  _fireRate: 2.5
+  _fireRate: 5
   _projectileSpeed: 18
   _projectileDamage: 1
   _projectileLifetime: 3
