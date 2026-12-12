@@ -19,6 +19,12 @@ MonoBehaviour:
   _explosionDamage: 6
   _convoySpeed: 0.62
   _convoySpacing: 1.6
+  _fireRate: 2.5
+  _projectileSpeed: 18
+  _projectileDamage: 1
+  _projectileLifetime: 3
+  _aimDeadZone: 0.25
+  _aimSharpness: 30
   WinDelay: 1
   LoseDelay: 1
   DefaultLoadout:

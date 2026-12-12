@@ -22,6 +22,7 @@ namespace Game.Scopes
     public class GameLifetimeScope : LifetimeScope
     {
         [SerializeField] private Reactor _reactor;
+        [SerializeField] private Camera _gameplayCamera;
         [SerializeField] private GameplayConfig _gameplayConfig;
         [SerializeField] private GameSettingsConfig _gameSettingsConfig;
         [SerializeField] private LevelListConfig _levelListConfig;
@@ -52,6 +53,7 @@ namespace Game.Scopes
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterInstance(_gameplayConfig);
+            builder.RegisterComponent(_gameplayCamera);
             builder.RegisterComponent(_reactor);
             builder.RegisterComponentInHierarchy<ConvoyCreator>();
             builder.RegisterInstance(_gameSettingsConfig);

@@ -84,3 +84,14 @@ Stack: Unity 6 (`6000.6.3f1`), C#, URP, New Input System, VContainer, UniTask, D
   UI follows its own `GUIService → UIPanel.Init → UIElement` path.
 - Execute commands directly through services; publish completed facts through the
   existing `IEventBus` where useful. Owners must release their subscriptions.
+
+## Visual Fidelity Rules
+
+- `Assets/_Art/References/target.png` is the authoritative visual target, not merely a source of inspiration.
+- Match the reference as closely as possible in proportions, geometry, colors, outlines, lighting, shading, typography, and visual hierarchy.
+- Do not reinterpret or simplify the established art style without approval.
+- Do not substitute unrelated assets or default Unity UI elements.
+- Do not use procedurally generated artwork as final artwork when it cannot match the reference quality.
+- If suitable artwork is unavailable, use temporary placeholders and explicitly report which assets need to be created externally.
+- Capture a Game View screenshot after visual changes and compare it against the reference.
+- Identify and correct visible discrepancies before completing the task.

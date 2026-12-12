@@ -1,13 +1,12 @@
-using System;
+using UnityEngine;
 
 namespace Game.Core.Input
 {
     public interface IInputService
     {
-        event Action ChargeStarted;
-        event Action ChargeReleased;
-        event Action ChargeCancelled;
+        Vector2 PointerPosition { get; }
+        bool IsPressed { get; }
 
-        void CancelCharge();
+        void CancelInput();
     }
 }

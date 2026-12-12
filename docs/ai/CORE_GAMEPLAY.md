@@ -2,14 +2,14 @@
 
 ## Status and scope
 
-This document defines the target game. The convoy, reactor, damage feedback, and level outcomes have been exercised in Editor Play Mode. Turret input and shooting remain planned. The repository contains reusable infrastructure and inherited 3D scenes. See [SETUP.md](../../SETUP.md) for the actual baseline and [AGENTS.md](../../AGENTS.md) for development rules.
+This document defines the target game. The convoy, reactor, damage feedback, and level outcomes have been exercised in Editor Play Mode. The reusable turret and pooled projectile prefabs are integrated into `GamePlay`; inverted aiming, input cancellation, continuous fire, and enemy damage have passed scripted Editor Play Mode checks. Physical-device/browser validation and final projectile artwork remain pending. The repository contains reusable infrastructure and inherited 3D scenes. See [SETUP.md](../../SETUP.md) for the actual baseline and [AGENTS.md](../../AGENTS.md) for development rules.
 
 Convoy Breaker is a mobile 2D sci-fi defense shooter: a stationary player turret protects an energy reactor from robotic convoy modules. Deliver one playable level, targeting 30–60 second sessions, Android and mobile-compatible WebGL, portrait 9:16, top-down orthographic framing, and XY gameplay with Z-axis rotation.
 
 ## Core loop
 
 1. A convoy of 6–8 robotic modules follows a winding predefined route toward the reactor.
-2. The player holds one finger to aim and shoot, dragging to update aim.
+2. The player holds one finger to shoot and moves it around the turret pivot; the gun aims in the opposite direction from the finger.
 3. Projectiles damage individual modules. Destroyed modules disappear; survivors continue and leave gaps.
 4. Destroying a highlighted weak point damages adjacent modules.
 5. Destroy every module to win. Any surviving module reaching the reactor causes defeat.
@@ -17,10 +17,13 @@ Convoy Breaker is a mobile 2D sci-fi defense shooter: a stationary player turret
 
 ## Turret and input
 
-- The base remains stationary. Only the head and barrel rotate toward the touch position projected into the gameplay plane.
+- The base remains stationary. Only the gun rotates around its mount on the Z axis. Project the absolute pointer position into the XY plane through that mount, then aim **away from the pointer**, with a 180° offset: `aimDirection = pivotPosition - pointerWorldPosition`.
+- Moving the finger around the pivot rotates the gun through all 360 degrees. This is absolute inverted aiming, without relative swipe movement, a virtual joystick, or direct touch-to-target aiming.
+- Use frame-rate-independent exponential smoothing. Within a configurable dead zone around the pivot, retain the last rotation rather than normalizing an unstable near-zero direction. The muzzle follows the actual gun rotation; projectiles leave along its local +Y axis.
+- Ignore gestures initiated over interactive UI. Moving an ignored gesture into the playfield does not start firing; the pointer must first be released.
 - Holding a touch starts continuous shooting; moving updates aim; release stops shooting. Cancel interrupted input on focus loss, touch cancellation, or device loss.
 - Mouse press/drag/release provides equivalent controls in the Editor and desktop WebGL. Keep device reads in the input layer.
-- Use one finger with no virtual joystick or separate fire button. Define primary-touch ownership so extra fingers do not duplicate firing.
+- Use one finger with no separate fire button. The first accepted finger owns the hold until release or cancellation. Extra fingers neither fire nor take over; after cancellation or owner release with another finger held, release all pointers before starting a new gesture.
 - Ammunition is infinite and there is no reload for the prototype. Input must respect game state and cannot fire after a terminal result.
 
 ## Convoy and route
@@ -52,6 +55,16 @@ The implemented Vacubot shares one Health component and one circular hitbox betw
 - Use Physics2D hit detection reliable across supported frame rates, including fast projectiles (for example, appropriate continuous collision detection or swept queries). Verify the chosen approach.
 - Configure module/core health, projectile damage, fire rate, projectile speed, convoy speed, and explosion damage through gameplay configuration. Keep route spacing and presentation parameters tunable where useful.
 - Clearly communicate aiming, firing, impact, damage, and destruction. Resolve health/destruction in gameplay logic immediately; visual cleanup may finish afterward.
+
+## Turret implementation and verification
+
+- `Assets/_Game/Turret/Prefabs/Turret.prefab` contains the stationary base, independent gun pivot, muzzle, coordination/orientation/shooting components, and a turret-owned adapter around More Mountains pooling. `GamePlay` supplies its camera through `GameLifetimeScope`; scene injection owns turret initialization.
+- `Projectile.prefab` uses a swept Physics2D circle query against live enemy Health, chooses the nearest valid enemy hit, applies `DamageDealer` once, and returns to its pool on impact or expiry. It cannot damage the reactor. Terminal states stop firing and return active shots; restart resets aim, pointer ownership, cadence, projectile state, and optional feedback work.
+- `GameplayConfig` controls fire rate, projectile speed/damage/lifetime, aim dead zone (0.25 world units), and aim sharpness (30). Ammunition is unlimited. Optional shooting and impact `MMF_Player` fields are unassigned and null-safe. Existing enemy feedback calls also tolerate unassigned references.
+- The supplied turret artwork is wired into the prefab. The projectile currently uses an explicitly temporary amber line; dedicated projectile artwork matching the reference still needs to be supplied.
+- On 2026-12-12, Unity CLI 1.3.0 / Editor 6000.6.3f1 compiled the change successfully. An ephemeral CLI validation utility passed 48 checks in Play Mode: a one-degree sweep of all 360 directions, stationary mount/base and muzzle alignment, near-pivot stability, smooth aim and fire cadence at simulated 30/60/120 FPS, mouse/touch ownership and cancellation, UI-start rejection, swept enemy damage at 500 units/second, single-hit behavior, lifetime/pool reuse, terminal states, original-order weak-point neighbors, and repeated restarts. The UI check temporarily placed the real pause button inside the CLI viewport; it is not evidence of device UI hit testing.
+- Separate fresh Play sessions exercised queued New Input System mouse and touch events through the advancing player loop. Each approximately 1.05-second hold produced three projectiles; touch movement updated position, and no additional shots appeared during the 0.5-second post-release observation. These are simulated devices, not Android or browser tests. Frame-rate checks invoked the relevant updates with controlled deltas; they do not establish device performance.
+- A portrait Game View capture was compared with `Assets/_Art/References/target.png` for turret placement, base size, mount, and barrel geometry. Existing environment/HUD differences remain outside this turret task. Final manual checks: physical single-touch and focus interruption on Android; mouse/touch in WebGL; interactive UI rejection at target aspect ratios/safe areas; sustained aim/fire feel and balance; final projectile artwork and optional feedback contents.
 
 ## Level and camera
 
@@ -106,7 +119,7 @@ Use clean, mobile-oriented, stylized sci-fi visuals with strong silhouettes and 
 | Explosion damage per eligible neighbor | 6 |
 | Leading module arrival without interference | Approximately 55 seconds |
 | Convoy speed and spacing | 0.62 world units/second and 1.1 world units between centers |
-| Projectile speed | Pending shooting implementation |
+| Projectile speed / lifetime | 18 world units/second / 3 seconds |
 
 These are configurable hypotheses, not a verified difficulty budget. Tune after testing hit rates, weak-point usefulness, and completion duration.
 

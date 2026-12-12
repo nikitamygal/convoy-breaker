@@ -27,6 +27,21 @@ namespace Game.Configs
         public float ConvoySpeed => _convoySpeed;
         public float ConvoySpacing => _convoySpacing;
 
+        [Header("Turret")]
+        [SerializeField, Min(0.01f)] private float _fireRate = 2.5f;
+        [SerializeField, Min(0.01f)] private float _projectileSpeed = 18f;
+        [SerializeField, Min(1)] private int _projectileDamage = 1;
+        [SerializeField, Min(0.01f)] private float _projectileLifetime = 3f;
+        [SerializeField, Min(0f)] private float _aimDeadZone = 0.25f;
+        [SerializeField, Min(0.01f)] private float _aimSharpness = 30f;
+
+        public float FireRate => _fireRate;
+        public float ProjectileSpeed => _projectileSpeed;
+        public int ProjectileDamage => _projectileDamage;
+        public float ProjectileLifetime => _projectileLifetime;
+        public float AimDeadZone => _aimDeadZone;
+        public float AimSharpness => _aimSharpness;
+
         [Header("Delays")]
         public float WinDelay = 2.5f;
         public float LoseDelay = 2.0f;

@@ -49,7 +49,7 @@ namespace Game.Gameplay
         private void OnDamaged(int amount)
         {
             if (Health.Current > 0)
-                _onDamageFeedbacks.PlayFeedbacks();
+                _onDamageFeedbacks?.PlayFeedbacks();
         }
 
         public void Stop()
@@ -64,7 +64,7 @@ namespace Game.Gameplay
             Stop();
             _view.SetActive(false);
             Killed?.Invoke(this);
-            (IsWeak ? _onCoreDestructionFeedbacks : _onDestructionFeedbacks).PlayFeedbacks(transform.position);
+            (IsWeak ? _onCoreDestructionFeedbacks : _onDestructionFeedbacks)?.PlayFeedbacks(transform.position);
         }
 
         private void OnDestroy()
