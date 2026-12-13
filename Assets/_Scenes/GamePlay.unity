@@ -278,7 +278,7 @@ Camera:
   far clip plane: 5000
   field of view: 70
   orthographic: 1
-  orthographic size: 11
+  orthographic size: 11.4
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1216,6 +1216,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1992870741}
   - {fileID: 827707134}
   - {fileID: 334056363}
   - {fileID: 814713535}
@@ -1816,7 +1817,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -10, y: -8}
+  m_SizeDelta: {x: -12, y: -10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &656896227
 MonoBehaviour:
@@ -1950,6 +1951,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1703324a530143da8ef8c3474d028e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.UIHudPanel
+  _headerTopFill: {fileID: 1992870741}
 --- !u!114 &760215398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3383,6 +3385,7 @@ GameObject:
   - component: {fileID: 1345708514}
   - component: {fileID: 1345708513}
   - component: {fileID: 1345708522}
+  - component: {fileID: 1345708523}
   m_Layer: 0
   m_Name: CM cam1
   m_TagString: Untagged
@@ -3608,7 +3611,7 @@ MonoBehaviour:
     CustomLookAtTarget: 1
   Lens:
     FieldOfView: 70
-    OrthographicSize: 11
+    OrthographicSize: 11.4
     NearClipPlane: 0.1
     FarClipPlane: 5000
     Dutch: 0
@@ -3643,6 +3646,18 @@ MonoBehaviour:
   AmplitudeGain: 0
   FrequencyGain: 1
   m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!114 &1345708523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345708511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 573b7fef42c444a8db567c5ab847078d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.CameraTools.CinemachinePortraitFraming
 --- !u!1001 &1368313975
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4338,6 +4353,78 @@ MonoBehaviour:
   _sweepDuration: 1.4
   _ringDuration: 0.85
   _trajectoryRadius: 180
+--- !u!1 &1992870740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1992870741}
+  - component: {fileID: 1992870743}
+  - component: {fileID: 1992870742}
+  m_Layer: 0
+  m_Name: Header Top Fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1992870741
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992870740}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 369417926}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &1992870742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992870740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 2800000, guid: 372b188be5e9a4b1baf83faf034cadd0, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0.9982143
+    width: 1
+    height: 0
+--- !u!222 &1992870743
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992870740}
+  m_CullTransparentMesh: 1
 --- !u!4 &1999386807 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5144684439961498388, guid: d9a39d064d8824fa39eda0c3da90f11c, type: 3}

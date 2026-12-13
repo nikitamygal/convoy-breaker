@@ -111,7 +111,7 @@ Current configuration is Universal **3D**:
 - Graphics Settings has no default pipeline asset (`m_CustomRenderPipeline: {fileID: 0}`); its URP global-settings map is populated.
 - Quality overrides assign `Assets/Settings/Mobile_RPAsset.asset` and `PC_RPAsset.asset`. Android/WebGL default to Mobile; Standalone to PC. Serialized current quality index is 1 (PC).
 - Both pipeline assets include a Universal 3D renderer and `Assets/_Art/Rendering/Stylized_Renderer.asset`. Renderer script GUIDs resolve to `UniversalRendererData`, not Renderer2DData.
-- `Assets/_Scenes/GamePlay.unity` uses an orthographic Main Camera with size 11 and renderer index 1. Its Cinemachine camera faces the XY plane. Level 01 loads the Deck01 background through its world and deck configs. At 9:16 the camera shows 12.375 × 22 world units.
+- `Assets/_Scenes/GamePlay.unity` uses an orthographic Main Camera with an authored size of 11.4 and renderer index 1. Its Cinemachine camera faces the XY plane and shows 12.825 × 22.8 world units at 9:16. Taller views retain that world width and reveal more of the mirrored Deck01 background above and below the level. The HUD header extends its artwork to the top of the canvas while Unity’s SafeArea positions the controls.
 - Physics2D still has gravity `(0, -9.81)` and the fixed timestep is 0.02 seconds. Review gravity/body configuration for top-down movement during implementation; no physics settings were changed. Existing layers include Ground and Obstacles, which need a deliberate 2D collision policy.
 
 Target: URP **2D**, orthographic camera, XY gameplay with Z rotation, Physics2D, and one static portrait screen. Migration is **not complete** and was not attempted.
