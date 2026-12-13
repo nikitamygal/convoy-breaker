@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.TurretOrientation
   _gunPivot: {fileID: 5144684439961498388}
+  _aimFollowMultiplier: 0.4
 --- !u!114 &8044490220049259595
 MonoBehaviour:
   m_ObjectHideFlags: 0
