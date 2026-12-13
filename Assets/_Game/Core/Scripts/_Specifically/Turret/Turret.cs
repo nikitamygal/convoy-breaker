@@ -35,10 +35,16 @@ namespace Game.Gameplay
 
         private void OnStateChange()
         {
-            if (_gameplay.GameState.CurrentState == GameStates.Play) return;
+            var state = _gameplay.GameState;
+            if (state.CurrentState == GameStates.Play)
+            {
+                if (state.PreviousState == GameStates.Start)
+                    _orientation.ResetOrientation();
+                return;
+            }
+
             _input.CancelInput();
             _shooting.ResetShooting();
-            _orientation.ResetOrientation();
         }
 
         private void OnDisable()

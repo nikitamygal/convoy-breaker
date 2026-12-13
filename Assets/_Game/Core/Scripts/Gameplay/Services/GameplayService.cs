@@ -7,6 +7,7 @@ using Game.Events;
 using Game.Events.Gameplay;
 using Game.Levels;
 using Game.Roads;
+using Game.Sound;
 using Game.UI;
 using MoreMountains.Tools;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace Game.Gameplay
         [Inject] private readonly ILevelService _levelService;
         [Inject] private readonly IEventBus _eventBus;
         [Inject] private readonly IGUIService _guiService;
+        [Inject] private readonly ISoundService _sound;
 
         [Inject]
         public GameplayService(GameplayConfig gameplayConfig)
@@ -47,6 +49,7 @@ namespace Game.Gameplay
                     {
                         _guiService.Close<UIWinPanel>();
                         _guiService.Close<UILosePanel>();
+                        _sound.ApplySettings();
                         DamageNumber.ClearActive(DNPType.Mesh);
                     }
                     _levelService.BuildLevel();

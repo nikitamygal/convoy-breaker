@@ -33,14 +33,17 @@ namespace Game.Sound
             if (!MMSoundManager.HasInstance)
                 return;
 
+            var soundManager = MMSoundManager.Instance;
+            soundManager.StopFadeTrack(MMSoundManager.MMSoundManagerTracks.Music);
+
             if (volume > 0f)
             {
-                MMSoundManager.Instance.UnmuteMusic();
-                MMSoundManager.Instance.SetVolumeMusic(volume);
+                soundManager.UnmuteMusic();
+                soundManager.SetVolumeMusic(volume);
             }
             else
             {
-                MMSoundManager.Instance.MuteMusic();
+                soundManager.MuteMusic();
             }
         }
 
