@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f52d64a2ffc3a4143ba45e500bbe3db5, type: 3}
   m_Name: GameplayConfig
   m_EditorClassIdentifier: Assembly-CSharp::Game.Configs.GameplayConfig
-  _reactorMaxHealth: 300
-  _reactorStartingHealth: 300
+  _reactorMaxHealth: 100
+  _reactorStartingHealth: 100
   _unitHealth: 200
   _weakHealth: 90
   _explosionDamage: 75
@@ -26,7 +26,7 @@ MonoBehaviour:
   _aimDeadZone: 0.25
   _aimSharpness: 30
   WinDelay: 1
-  LoseDelay: 1
+  LoseDelay: 2.5
   DefaultLoadout:
     _serializedList:
     - Key: 1

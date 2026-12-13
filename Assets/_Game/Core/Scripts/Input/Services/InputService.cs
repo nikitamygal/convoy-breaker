@@ -11,6 +11,9 @@ namespace Game.Core.Input
     // Own one physical pointer until release; additional fingers never take over a hold.
     public class InputService : IInputService, IInitializable, ITickable, IDisposable
     {
+        public event Action TouchDown;
+        public event Action TouchEnded;
+
         public Vector2 PointerPosition { get; private set; }
         public bool IsPressed { get; private set; }
 
@@ -98,6 +101,7 @@ namespace Game.Core.Input
                 return;
             }
             IsPressed = true;
+            TouchDown?.Invoke();
         }
 
         private bool IsOverInteractiveUI(Vector2 position)
@@ -134,18 +138,18 @@ namespace Game.Core.Input
             return false;
         }
 
-        private void Release()
-        {
-            CancelInput();
-            _requiresRelease = AnyPointerHeld();
-        }
+        private void Release() => End(AnyPointerHeld());
 
-        public void CancelInput()
+        public void CancelInput() => End(true);
+
+        private void End(bool requiresRelease)
         {
-            _requiresRelease = true;
+            bool wasPressed = IsPressed;
+            _requiresRelease = requiresRelease;
             _touch = null;
             _mouse = null;
             IsPressed = false;
+            if (wasPressed) TouchEnded?.Invoke();
         }
 
         private void OnFocusChanged(bool focused)

@@ -97,6 +97,7 @@ Unity 6000.6.3f1 Play Mode checks covered projectile damage, original-order weak
 
 - Destroyed-module counter (`destroyed / total`, starting at `0 / 8`) and individual enemy health indicators. Count chain-reaction kills and reset the counter on restart.
 - Clearly highlighted weak point and minimal first-time control guidance.
+- `ControlTipsPanel` shows **HOLD & DRAG TO SHOOT** and an animated hand when each run starts. The first accepted gameplay press dismisses the text for that run. The hand pauses and hides during a hold, resumes on release or cancellation, and hides in the settings pause and after either outcome. The hand follows a lower semicircle around the gun pivot, with a pulsing ring at the fingertip.
 - Victory/defeat screens with an immediate restart button.
 - Optional time indicator if beneficial; it is informational and introduces no timer-based defeat condition.
 
